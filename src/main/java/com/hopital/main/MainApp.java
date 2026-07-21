@@ -24,12 +24,9 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.Priority;
 import javafx.geometry.Insets;
-
 import java.time.LocalDateTime;
-
 import com.hopital.models.Medecin;
 import com.hopital.models.Patient;
-
 import javafx.scene.control.TableView;
 
 public class MainApp extends Application {
