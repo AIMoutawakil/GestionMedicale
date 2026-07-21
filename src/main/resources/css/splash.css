@@ -1,0 +1,395 @@
+/* ========================================== */
+/* 1. ACCUEIL & SPLASH SCREEN                 */
+/* ========================================== */
+
+.splash-container {
+    -fx-background-image: url("../images/background_hopital.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center;
+}
+
+.btn-premium {
+    -fx-background-color: #82c1e8;
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 50px;
+    -fx-padding: 15px 40px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(81, 168, 214, 0.6), 20, 0, 0, 10);
+    -fx-border-color: #2891c9;
+    -fx-border-width: 1px;
+    -fx-border-radius: 50px;
+}
+.btn-premium:hover {
+    -fx-background-color: #91cce6;
+    -fx-effect: dropshadow(three-pass-box, rgba(138, 43, 226, 0.4), 20, 0.5, 0, 0);
+}
+
+/* ========================================== */
+/* 2. PAGE DE CHOIX DES RÔLES                 */
+/* ========================================== */
+
+.page-roles {
+	-fx-background-image: url("../images/background_hopital2.png");
+	-fx-background-size: cover;
+	-fx-background-position: center;
+}
+
+.titre-roles {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.carte-role {
+    -fx-background-color: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #34495e;
+    -fx-padding: 20px 30px; 
+    -fx-background-radius: 15px;
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 5);
+}
+.carte-role:hover {
+    -fx-background-color: #007bff;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 123, 255, 0.4), 15, 0, 0, 5);
+}
+
+/* ========================================== */
+/* 3. PAGE DE CONNEXION (LOGIN)               */
+/* ========================================== */
+
+.login-container {
+    -fx-background-color: linear-gradient(to bottom, rgb(255, 255, 255), rgb(244, 247, 251));
+    -fx-background-radius: 40px;
+    -fx-padding: 35px 35px;
+    -fx-border-color: white;
+    -fx-border-width: 5px;
+    -fx-border-radius: 40px;
+    -fx-effect: dropshadow(three-pass-box, rgba(133, 189, 215, 0.5), 30, 0, 0, 10);
+}
+
+.login-heading {
+    -fx-font-weight: 900;
+    -fx-font-size: 30px;
+    -fx-text-fill: rgb(16, 137, 211);
+}
+
+.login-input {
+    -fx-background-color: white;
+    -fx-background-radius: 20px;
+    -fx-padding: 10px 20px;
+    -fx-font-size: 14px;
+    -fx-border-color: transparent;
+    -fx-border-width: 2px;
+    -fx-border-radius: 20px;
+    -fx-effect: dropshadow(three-pass-box, #cff0ff, 10, 0, 0, 5);
+}
+.login-input:focused { -fx-border-color: #12B1D1; }
+
+.login-forgot {
+    -fx-font-size: 11px;
+    -fx-text-fill: #0099ff;
+    -fx-cursor: hand;
+}
+.login-forgot:hover { -fx-underline: true; }
+
+.login-btn-submit {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-background-color: linear-gradient(to bottom right, rgb(16, 137, 211), rgb(18, 177, 209));
+    -fx-text-fill: white;
+    -fx-padding: 15px;
+    -fx-background-radius: 20px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(133, 189, 215, 0.8), 20, 0, 0, 5);
+}
+.login-btn-submit:hover {
+    -fx-background-color: linear-gradient(to bottom right, rgb(18, 177, 209), rgb(16, 137, 211));
+    -fx-effect: dropshadow(three-pass-box, rgba(133, 189, 215, 0.9), 25, 0, 0, 8);
+}
+
+.login-or-text {
+    -fx-font-size: 11px;
+    -fx-text-fill: rgb(170, 170, 170);
+}
+
+.login-btn-retour {
+    -fx-background-color: transparent;
+    -fx-text-fill: #7f8c8d;
+    -fx-cursor: hand;
+}
+
+/* ========================================== */
+/* 4. DASHBOARD : MENUS LATÉRAUX & DÉCONNEXION*/
+/* ========================================== */
+
+.btn-deconnexion {
+    -fx-font-size: 15px;
+    -fx-padding: 10px 20px;
+    -fx-background-color: #BF0426;
+    -fx-text-fill: #DEDEDE;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 10, 0, 5, 5);
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.btn-deconnexion:hover { -fx-background-color: derive(#BF0426, -10%); }
+.btn-deconnexion:pressed {
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 4, 0, 2, 2);
+    -fx-translate-y: 2px;
+    -fx-translate-x: 2px;
+}
+
+.btn-menu-orange {
+    -fx-background-color: transparent; -fx-border-color: #B85400; -fx-border-width: 2.5px;
+    -fx-border-radius: 5px; -fx-background-radius: 5px; -fx-text-fill: #B85400;
+    -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 10px 20px; -fx-cursor: hand; -fx-alignment: center-left;
+}
+.btn-menu-orange:hover { -fx-background-color: rgba(230, 126, 34, 0.15); -fx-text-fill: #D35400; }
+.btn-menu-orange:pressed { -fx-border-color: #D35400; -fx-background-color: #D35400; -fx-text-fill: white; }
+
+.btn-menu-bleu {
+    -fx-background-color: transparent; -fx-border-color: #12B1D1; -fx-border-width: 2.5px;
+    -fx-border-radius: 5px; -fx-background-radius: 5px; -fx-text-fill: #12B1D1;
+    -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 10px 20px; -fx-cursor: hand; -fx-alignment: center-left;
+}
+.btn-menu-bleu:hover { -fx-background-color: rgba(18, 177, 209, 0.15); -fx-text-fill: #0c7b91; }
+.btn-menu-bleu:pressed { -fx-border-color: #0c7b91; -fx-background-color: #0c7b91; -fx-text-fill: white; }
+
+.btn-menu-jaune {
+    -fx-background-color: transparent; -fx-border-color: #F39C12; -fx-border-width: 2.5px;
+    -fx-border-radius: 5px; -fx-background-radius: 5px; -fx-text-fill: #D68910; 
+    -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 10px 20px; -fx-cursor: hand; -fx-alignment: center-left;
+}
+.btn-menu-jaune:hover { -fx-background-color: rgba(243, 156, 18, 0.15); -fx-text-fill: #B9770E; }
+.btn-menu-jaune:pressed { -fx-border-color: #B9770E; -fx-background-color: #B9770E; -fx-text-fill: white; }
+
+.btn-menu-vert {
+    -fx-background-color: transparent; -fx-border-color: #2ECC71; -fx-border-width: 2.5px;
+    -fx-border-radius: 5px; -fx-background-radius: 5px; -fx-text-fill: #2ECC71;
+    -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 10px 20px; -fx-cursor: hand; -fx-alignment: center-left;
+}
+.btn-menu-vert:hover { -fx-background-color: rgba(46, 204, 113, 0.15); -fx-text-fill: #27AE60; }
+.btn-menu-vert:pressed { -fx-border-color: #27AE60; -fx-background-color: #27AE60; -fx-text-fill: white; }
+
+.btn-menu-gris {
+    -fx-background-color: transparent; -fx-border-color: #95A5A6; -fx-border-width: 2.5px;
+    -fx-border-radius: 5px; -fx-background-radius: 5px; -fx-text-fill: #7F8C8D;
+    -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 10px 20px; -fx-cursor: hand; -fx-alignment: center-left;
+}
+.btn-menu-gris:hover { -fx-background-color: rgba(149, 165, 166, 0.15); -fx-text-fill: #34495E; }
+.btn-menu-gris:pressed { -fx-border-color: #7F8C8D; -fx-background-color: #7F8C8D; -fx-text-fill: white; }
+
+
+/* ========================================== */
+/* 5. DASHBOARD : BARRE DE RECHERCHE & BOUTONS*/
+/* ========================================== */
+
+.search-container {
+    -fx-background-color: #f3f0f5;
+    -fx-background-radius: 25;
+    -fx-padding: 5 15; /* Espace interne pour que la loupe ne colle pas au bord */
+    -fx-alignment: center-left;
+}
+
+.search-input-neon {
+    -fx-background-color: transparent; /* On enlève sa couleur propre */
+    -fx-text-fill: black;
+    -fx-prompt-text-fill: #555555;
+    -fx-font-size: 16px;
+}
+
+.search-input-neon:focused {
+    -fx-background-color: transparent; /* Reste transparent même au clic */
+}
+
+.filter-icon-box {
+    -fx-background-color: linear-gradient(to bottom, #161329, black, #1d1b4b);
+    -fx-background-radius: 8px;
+    -fx-padding: 8px 12px;
+    -fx-cursor: hand;
+}
+.filter-icon-box:hover { -fx-background-color: #3d3a4f; }
+
+/* --- BOUTONS D'ACTION (Barre d'outils) --- */
+.btn-action-custom {
+    -fx-background-color: transparent;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-border-width: 1.5px;
+    -fx-padding: 8px 15px;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+}
+
+.btn-ajouter-outline { -fx-border-color: #12B1D1; -fx-text-fill: #12B1D1; }
+.btn-ajouter-outline:hover { -fx-background-color: #12B1D1; -fx-text-fill: white; }
+
+.btn-modifier-outline { -fx-border-color: #f1c40f; -fx-text-fill: #f1c40f; }
+.btn-modifier-outline:hover { -fx-background-color: #f1c40f; -fx-text-fill: rgb(10, 25, 30); }
+
+.btn-supprimer-outline { -fx-border-color: #e74c3c; -fx-text-fill: #e74c3c; }
+.btn-supprimer-outline:hover { -fx-background-color: #e74c3c; -fx-text-fill: white; }
+
+.btn-ajouter-vert-outline { -fx-border-color: #00A97F; -fx-text-fill: #00A97F; }
+.btn-ajouter-vert-outline:hover { -fx-background-color: #00A97F; -fx-text-fill: white; }
+
+.btn-modifier { -fx-background-color: #f1c40f; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8px 15px; -fx-background-radius: 5px; -fx-cursor: hand; }
+.btn-modifier:hover { -fx-background-color: #f39c12; }
+
+.btn-supprimer { -fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8px 15px; -fx-background-radius: 5px; -fx-cursor: hand; }
+.btn-supprimer:hover { -fx-background-color: #c0392b; }
+
+
+/* ========================================== */
+/* 6. FORMULAIRES POP-UP (NOUVEAU DESIGN)     */
+/* ========================================== */
+
+/* Le conteneur principal du formulaire avec padding */
+.form-fenetre_photo {
+    -fx-padding: 30px;
+}
+
+/* Les Textes et Titres sur les photos */
+.form-fenetre_photo .label {
+    -fx-text-fill: #1e272e;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-effect: dropshadow(three-pass-box, rgba(255,255,255,0.8), 5, 0, 0, 0); 
+}
+.form-fenetre_photo .label:first-child {
+    -fx-font-size: 26px;
+    -fx-effect: dropshadow(three-pass-box, rgba(255,255,255,0.9), 10, 0, 0, 0); 
+}
+
+
+
+/* Les Champs de saisie intégrés au nouveau design */
+.form-fenetre_photo .form-input-clean {
+    -fx-background-color: rgba(248, 249, 250, 0.85); /* Légèrement transparent pour voir le fond */
+    -fx-border-color: #ced4da;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px;
+    -fx-font-size: 14px;
+    -fx-text-fill: #2c3e50;
+}
+.form-fenetre_photo .form-input-clean:focused {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #12B1D1;
+    -fx-border-width: 2px;
+}
+
+/* Fix pour que les listes déroulantes restent lisibles */
+.form-fenetre_photo .combo-box .list-cell {
+    -fx-text-fill: #2c3e50;
+}
+/* --- COULEURS DE TEXTE DYNAMIQUES SELON LE FOND --- */
+
+/* 1. Sur le fond NOIR/GRIS (Médecins) -> Texte BLANC obligatoire */
+.form-fond-noir .label {
+    -fx-text-fill: #f8f9fa; /* Blanc pur */
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.8), 5, 0, 0, 0); /* Ombre noire pour ressortir */
+}
+/* Le gros titre sur fond noir */
+.form-fond-noir .label:first-child { -fx-text-fill: #00BCD4; -fx-font-size: 26px; } /* Cyan brillant ! */
+
+/* 2. Sur le fond BLEU (Rendez-vous) -> Texte BLEU NUIT ou BLANC */
+.form-fond-bleu .label {
+    -fx-text-fill: #012a4a; /* Bleu très très sombre */
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-effect: dropshadow(three-pass-box, rgba(255,255,255,0.7), 3, 0, 0, 0); 
+}
+.form-fond-bleu .label:first-child { -fx-text-fill: #ffffff; -fx-font-size: 26px; }
+
+/* 3. Sur le fond VERT (Patients) -> Texte VERT TRÈS FONCÉ */
+.form-fond-vert .label {
+    -fx-text-fill: #081c15; 
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+.form-fond-vert .label:first-child { -fx-text-fill: #1b4332; -fx-font-size: 26px; }
+
+/* 4. Sur le fond JAUNE (Infirmiers) -> Texte MARRON FONCÉ */
+.form-fond-jaune .label {
+    -fx-text-fill: #4e342e; 
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+.form-fond-jaune .label:first-child { -fx-text-fill: #d35400; -fx-font-size: 26px; }
+/* 6. Administration système (Super Admin) : VIOLET */
+.btn-menu-violet {
+    -fx-background-color: transparent; -fx-border-color: #8E44AD; -fx-border-width: 2.5px;
+    -fx-border-radius: 5px; -fx-background-radius: 5px; -fx-text-fill: #8E44AD;
+    -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 10px 20px;
+    -fx-cursor: hand; -fx-alignment: center-left;
+}
+.btn-menu-violet:hover { -fx-background-color: rgba(142, 68, 173, 0.15); -fx-text-fill: #9B59B6; }
+.btn-menu-violet:pressed { -fx-border-color: #8E44AD; -fx-background-color: #8E44AD; -fx-text-fill: white; }
+/* Style de base du bouton */
+.btn-ajouter {
+    -fx-background-color: transparent;
+    -fx-border-color: #8E44AD;
+    -fx-text-fill: #8E44AD;
+    -fx-border-width: 2px;
+    
+    /* Pour l'effet très arrondi (style pilule) */
+    -fx-border-radius: 30px;
+    -fx-background-radius: 30px;
+    
+    /* Pour la taille : augmentez ces valeurs pour agrandir */
+    -fx-padding: 10px 25px; 
+    
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+    -fx-cursor: hand;
+}
+
+/* Effet au survol (Hover) */
+.btn-ajouter:hover {
+    -fx-background-color: #8E44AD;
+    -fx-text-fill: white;
+}
+/* Style commun pour les boutons d'action */
+.btn-action {
+    -fx-background-color: transparent;
+    -fx-border-width: 2px;
+    -fx-border-radius: 30px;
+    -fx-background-radius: 30px;
+    -fx-padding: 10px 25px;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+}
+
+/* Bouton Modifier (Jaune/Or) */
+.btn-modifier {
+    -fx-border-color: #f1c40f;
+    -fx-text-fill: #f1c40f;
+}
+
+.btn-modifier:hover {
+    -fx-background-color: #f1c40f;
+    -fx-text-fill: white;
+}
+
+/* Bouton Supprimer (Rouge) */
+.btn-supprimer {
+    -fx-border-color: #e74c3c;
+    -fx-text-fill: #e74c3c;
+}
+
+.btn-supprimer:hover {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+}
