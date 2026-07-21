@@ -16,11 +16,15 @@ import javafx.stage.Stage;
 import com.hopital.models.Medecin; 
 
 public class DatabaseHandler {
+    
+    private static final String URL = System.getenv("DB_URL") != null ? 
+            System.getenv("DB_URL") : "jdbc:postgresql://localhost:5432/Gestion_Hopital";
 
-    // --- À MODIFIER AVEC TES INFOS POSTGRESQL ---
-    private static final String URL = "jdbc:postgresql://localhost:5432/Gestion_Hopital";
-    private static final String USER = "postgres"; 
-    private static final String PASSWORD = "1234"; 
+    private static final String USER = System.getenv("DB_USER") != null ? 
+            System.getenv("DB_USER") : "postgres"; 
+
+    private static final String PASSWORD = System.getenv("DB_PASSWORD") != null ? 
+            System.getenv("DB_PASSWORD") : ""; 
 
     // ==========================================
     // MODULE : ADMINISTRATION / EMPLOYÉS GLOBAUX
@@ -1288,32 +1292,5 @@ public class DatabaseHandler {
             e.printStackTrace();
         }
         return null;
-    }
-    
-    
-    
-    
- 
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+    }    
 }
