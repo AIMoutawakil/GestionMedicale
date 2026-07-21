@@ -550,11 +550,9 @@ public class MainApp extends Application {
         TableColumn<Medecin, String> colEmail = new TableColumn<>("E-mail");
         colEmail.setCellValueFactory(new javafx.scene.control.cell.PropertyValueFactory<>("email"));
 
-        // Ta nouvelle colonne Mot de passe
         TableColumn<Medecin, String> colPassword = new TableColumn<>("Mot de Passe");
         colPassword.setCellValueFactory(new javafx.scene.control.cell.PropertyValueFactory<>("motDePasse"));
         
-        // On ajoute TOUTES les colonnes en une seule ligne dans "table" !
         table.getColumns().addAll(colNom, colPrenom, colSpec, colTel, colEmail, colPassword);
 
         // ==========================================
@@ -623,7 +621,6 @@ public class MainApp extends Application {
 
         return vue;
     }
- // Petite méthode utilitaire pour créer de beaux titres de catégories
     private Label creerCategorie(String texte) {
         Label l = new Label(texte);
         l.setStyle("-fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 15px; -fx-padding: 10 0 0 0; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 3, 0, 0, 0);");
@@ -646,7 +643,7 @@ public class MainApp extends Application {
         // Ton fond PNG Bleu
         layout.setStyle("-fx-background-image: url('/images/back_formulaire_bleu.png'); -fx-background-size: cover;");
 
-        // --- 2. L'EN-TÊTE (Icône + Titre Blanc) ---
+      
         javafx.scene.layout.HBox boxTitre = new javafx.scene.layout.HBox(12); 
         boxTitre.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
         boxTitre.setPadding(new javafx.geometry.Insets(0, 0, 10, 0));
@@ -768,7 +765,6 @@ public class MainApp extends Application {
             }
         });
 
-        // --- ASSEMBLAGE FINAL ---
         layout.getChildren().addAll(
             boxTitre, 
             lblIdentite, txtNom, txtPrenom, 
@@ -798,13 +794,10 @@ public class MainApp extends Application {
         layout.getStyleClass().add("form-fenetre_photo");
         layout.setStyle("-fx-background-image: url('/images/back_formulaire_bleu.png'); -fx-background-size: cover;");
 
-        // --- 2. L'EN-TÊTE (Icône + Titre Blanc) ---
-     // --- L'EN-TÊTE AVEC LOGO ET TITRE ---
         javafx.scene.layout.HBox headerTitre = new javafx.scene.layout.HBox(15);
         headerTitre.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
         headerTitre.setPadding(new javafx.geometry.Insets(0, 0, 15, 0));
 
-        // 1. L'icône
         try {
             // ⚠️ À MODIFIER ICI SELON LE FORMULAIRE (icon_medecin.png, icon_patient.png, etc.)
             javafx.scene.image.ImageView iconeFormulaire = new javafx.scene.image.ImageView(new javafx.scene.image.Image(getClass().getResourceAsStream("/images/icon_medecin.png")));
@@ -814,7 +807,6 @@ public class MainApp extends Application {
         } catch (Exception ex) { System.out.println("Logo non trouvé."); }
 
         // 2. Le Titre
-        // ⚠️ À MODIFIER ICI (ex: "Nouveau Patient", "Nouvel Infirmier")
         Label lblTitre = new Label("Modification Médecin");
         lblTitre.setStyle("-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #ffffff; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 5, 0, 0, 0);");
         
@@ -873,9 +865,6 @@ public class MainApp extends Application {
         txtPassword.setPromptText("Définir un mot de passe");
         // On garde ton design "Pilule" arrondi
         txtPassword.setStyle("-fx-font-size: 14px; -fx-padding: 10px; -fx-background-radius: 20px; -fx-border-radius: 20px; -fx-border-color: #bdc3c7;");
-
-        // N'oublie pas de l'ajouter à la VBox ou au GridPane de ton formulaire
-        // formulaire.getChildren().add(txtPassword);
         
         // --- 6. LE GRAND BOUTON (Style Pilule Cyan) ---
         javafx.scene.layout.Region spacer = new javafx.scene.layout.Region();
@@ -908,7 +897,7 @@ public class MainApp extends Application {
             
             String spec = cbSpec.getValue() != null ? cbSpec.getValue() : "Autre";
             
-            // 👈 ON ENVOIE LE MOT DE PASSE ! (La méthode SQL devra s'adapter si le mdp est vide ou non)
+        
             boolean succes = DatabaseHandler.modifierMedecin(medecinAModifier.getIdMedecin(), txtNom.getText(), txtPrenom.getText(), spec, txtTel.getText(), email, password);
 
             if (succes) {
@@ -921,7 +910,6 @@ public class MainApp extends Application {
             }
         });
 
-        // --- ASSEMBLAGE FINAL ---
         layout.getChildren().addAll(
         		headerTitre, 
             lblIdentite, txtNom, txtPrenom, 
@@ -994,10 +982,8 @@ public class MainApp extends Application {
         TableColumn<com.hopital.models.Infirmier, String> colPassword = new TableColumn<>("Mot de Passe");
         colPassword.setCellValueFactory(new javafx.scene.control.cell.PropertyValueFactory<>("motDePasse"));
         
-        // On l'ajoute à la fin :
         table.getColumns().addAll(colNom, colPrenom, colService, colTel, colEmail,colPassword);
 
-        // --- CHARGEMENT DES DONNÉES ET RECHERCHE ---
         javafx.collections.ObservableList<com.hopital.models.Infirmier> listeInfirmiers = DatabaseHandler.getTousLesInfirmiers();
         javafx.collections.transformation.FilteredList<com.hopital.models.Infirmier> donneesFiltrees = new javafx.collections.transformation.FilteredList<>(listeInfirmiers, b -> true);
 
@@ -1015,7 +1001,6 @@ public class MainApp extends Application {
         donneesTriees.comparatorProperty().bind(table.comparatorProperty());
         table.setItems(donneesTriees); 
 
-        // --- ACTIONS DES BOUTONS ---
         btnAjouter.setOnAction(e -> afficherFormulaireInfirmier());
 
         btnModifier.setOnAction(e -> {
@@ -1078,7 +1063,9 @@ public class MainApp extends Application {
                 iconView.setPreserveRatio(true);
                 boxTitre.getChildren().add(iconView);
             }
-        } catch (Exception ex) { /* Icône ignorée si non trouvée */ }
+        } catch (Exception ex) {
+            
+        }
 
         Label lblTitre = new Label("Nouvel Infirmier");
         // Titre en Orange vif avec une petite ombre blanche pour contraster
@@ -1142,7 +1129,6 @@ public class MainApp extends Application {
         txtPassword.setPromptText("Définir un mot de passe");
         txtPassword.setStyle("-fx-font-size: 14px; -fx-padding: 10px; -fx-background-radius: 20px; -fx-border-radius: 20px; -fx-border-color: #bdc3c7;");
 
-        // --- 6. LE GRAND BOUTON (Style Pilule Orange) ---
         javafx.scene.layout.Region spacer = new javafx.scene.layout.Region();
         javafx.scene.layout.VBox.setVgrow(spacer, javafx.scene.layout.Priority.ALWAYS);
 
@@ -1176,7 +1162,6 @@ public class MainApp extends Application {
             }
         });
 
-        // --- ASSEMBLAGE FINAL ---
         layout.getChildren().addAll(
             boxTitre, 
             lblIdentite, txtNom, txtPrenom, 
@@ -1221,14 +1206,11 @@ public class MainApp extends Application {
             }
         } catch (Exception ex) { /* Icône ignorée si non trouvée */ }
 
-     // --- L'EN-TÊTE AVEC LOGO ET TITRE ---
         javafx.scene.layout.HBox headerTitre = new javafx.scene.layout.HBox(15);
         headerTitre.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
         headerTitre.setPadding(new javafx.geometry.Insets(0, 0, 15, 0));
 
-        // 1. L'icône
         try {
-            // ⚠️ À MODIFIER ICI SELON LE FORMULAIRE (icon_medecin.png, icon_patient.png, etc.)
             javafx.scene.image.ImageView iconeFormulaire = new javafx.scene.image.ImageView(new javafx.scene.image.Image(getClass().getResourceAsStream("/images/icon_infirmier.png")));
             iconeFormulaire.setFitWidth(40);
             iconeFormulaire.setFitHeight(40);
@@ -1236,12 +1218,10 @@ public class MainApp extends Application {
         } catch (Exception ex) { System.out.println("Logo non trouvé."); }
 
         // 2. Le Titre
-        // ⚠️ À MODIFIER ICI (ex: "Nouveau Patient", "Nouvel Infirmier")
         Label lblTitre = new Label("Modification Infirmier");
         lblTitre.setStyle("-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #d35400; -fx-effect: dropshadow(three-pass-box, rgba(255,255,255,0.6), 5, 0, 0, 0);");
         
         headerTitre.getChildren().add(lblTitre);
-        // ------------------------------------
         // --- 3. CATÉGORIE : IDENTITÉ (Texte marron foncé) ---
         Label lblIdentite = new Label("Identité");
         lblIdentite.setStyle("-fx-text-fill: #4e342e; -fx-font-weight: bold; -fx-font-size: 15px; -fx-padding: 10 0 0 0;");
@@ -1340,8 +1320,7 @@ public class MainApp extends Application {
                 alerte.showAndWait();
             }
         });
-
-        // --- ASSEMBLAGE FINAL ---
+        
         layout.getChildren().addAll(
         		headerTitre, 
             lblIdentite, txtNom, txtPrenom, 
@@ -1427,7 +1406,7 @@ public class MainApp extends Application {
         colPassword.setCellValueFactory(new javafx.scene.control.cell.PropertyValueFactory<>("motDePasse"));
 
         table.getColumns().addAll(colNom, colPrenom, colDateNais, colDateInsc, colSang, colTel, colSexe, colEmail, colAdresse,colPassword);
-     // --- FORMATEUR POUR LA DATE D'INSCRIPTION ---
+
         java.time.format.DateTimeFormatter formateur = java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
         colDateInsc.setCellFactory(column -> {
@@ -1443,7 +1422,7 @@ public class MainApp extends Application {
                 }
             };
         });
-        // --- CHARGEMENT DES DONNÉES ET RECHERCHE ---
+
         javafx.collections.ObservableList<com.hopital.models.Patient> listePatients = DatabaseHandler.getTousLesPatients();
         javafx.collections.transformation.FilteredList<com.hopital.models.Patient> donneesFiltrees = new javafx.collections.transformation.FilteredList<>(listePatients, b -> true);
 
@@ -1463,7 +1442,6 @@ public class MainApp extends Application {
         donneesTriees.comparatorProperty().bind(table.comparatorProperty());
         table.setItems(donneesTriees); 
 
-        // --- ACTIONS DES BOUTONS ---
         btnAjouter.setOnAction(e -> afficherFormulairePatient());
 
         btnModifier.setOnAction(e -> {
@@ -1504,12 +1482,10 @@ public class MainApp extends Application {
         layout.getStyleClass().add("form-fenetre_photo");
         layout.setStyle("-fx-background-image: url('/images/back_formulaire_vert.png'); -fx-background-size: cover;");
 
-     // --- L'EN-TÊTE AVEC LOGO ET TITRE ---
         javafx.scene.layout.HBox headerTitre = new javafx.scene.layout.HBox(15);
         headerTitre.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
         headerTitre.setPadding(new javafx.geometry.Insets(0, 0, 15, 0));
 
-        // 1. L'icône
         try {
             // ⚠️ À MODIFIER ICI SELON LE FORMULAIRE (icon_medecin.png, icon_patient.png, etc.)
             javafx.scene.image.ImageView iconeFormulaire = new javafx.scene.image.ImageView(new javafx.scene.image.Image(getClass().getResourceAsStream("/images/icon_patient.png")));
@@ -1518,26 +1494,22 @@ public class MainApp extends Application {
             headerTitre.getChildren().add(iconeFormulaire);
         } catch (Exception ex) { System.out.println("Logo non trouvé."); }
 
-        // 2. Le Titre
-        // ⚠️ À MODIFIER ICI (ex: "Nouveau Patient", "Nouvel Infirmier")
+        
         Label lblTitre = new Label("Création Dossier Patient");
         lblTitre.setStyle("-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #00A97F;");
         
         headerTitre.getChildren().add(lblTitre);
-        // ------------------------------------
-        // Champs de texte
+
         TextField txtNom = new TextField(); txtNom.setPromptText("Nom"); txtNom.getStyleClass().add("form-input-clean");
         TextField txtPrenom = new TextField(); txtPrenom.setPromptText("Prénom"); txtPrenom.getStyleClass().add("form-input-clean");
         TextField txtTel = new TextField(); txtTel.setPromptText("Téléphone"); txtTel.getStyleClass().add("form-input-clean");
         TextField txtAdresse = new TextField(); txtAdresse.setPromptText("Adresse complète"); txtAdresse.getStyleClass().add("form-input-clean");
 
-        // NOUVEAU : Le DatePicker pour le calendrier
         javafx.scene.control.DatePicker dpDateNaissance = new javafx.scene.control.DatePicker();
         dpDateNaissance.setPromptText("Date de Naissance");
         dpDateNaissance.getStyleClass().add("form-input-clean");
         dpDateNaissance.setMaxWidth(Double.MAX_VALUE);
 
-        // NOUVEAU : Les ComboBox pour limiter les choix
         ComboBox<String> cbSexe = new ComboBox<>(javafx.collections.FXCollections.observableArrayList("Homme", "Femme"));
         cbSexe.setPromptText("Sexe");
         cbSexe.getStyleClass().add("form-input-clean");
@@ -1548,7 +1520,6 @@ public class MainApp extends Application {
         cbSang.getStyleClass().add("form-input-clean");
         cbSang.setMaxWidth(Double.MAX_VALUE);
 
-        // Boucliers
         txtNom.textProperty().addListener((obs, oldV, newV) -> { if (!newV.matches("[a-zA-ZÀ-ÿ\\s\\-']*")) txtNom.setText(oldV); });
         txtPrenom.textProperty().addListener((obs, oldV, newV) -> { if (!newV.matches("[a-zA-ZÀ-ÿ\\s\\-']*")) txtPrenom.setText(oldV); });
         txtTel.textProperty().addListener((obs, oldV, newV) -> { if (!newV.matches("\\d*")) txtTel.setText(oldV); });
@@ -1585,10 +1556,6 @@ public class MainApp extends Application {
                 return; // ON ARRÊTE TOUT ICI, on n'appelle pas la base de données
             }
 
-            // ==========================================
-            // ---> C'EST ICI QUE LE NOUVEAU CODE EST PLACÉ <---
-            // ==========================================
-            // 3. Si on arrive ici, on tente d'enregistrer dans la base de données
             boolean succes = DatabaseHandler.ajouterPatient(nom, prenom, dpDateNaissance.getValue(), sexe, sang, txtTel.getText(), txtAdresse.getText(), email, password);            
             if (succes) {
                 stage.close();
@@ -1605,7 +1572,6 @@ public class MainApp extends Application {
             }
         });
 
-        // Pour faire plus joli, on met Sexe et Sang sur la même ligne
         javafx.scene.layout.HBox ligneChoix = new javafx.scene.layout.HBox(10, cbSexe, cbSang);
         cbSexe.prefWidthProperty().bind(ligneChoix.widthProperty().divide(2));
         cbSang.prefWidthProperty().bind(ligneChoix.widthProperty().divide(2));
@@ -1643,13 +1609,10 @@ public class MainApp extends Application {
         layout.getStyleClass().add("form-fenetre_photo");
         layout.setStyle("-fx-background-image: url('/images/back_formulaire_vert.png'); -fx-background-size: cover;");
 
-     // --- L'EN-TÊTE AVEC LOGO ET TITRE ---
-     // --- L'EN-TÊTE AVEC LOGO ET TITRE ---
         javafx.scene.layout.HBox headerTitre = new javafx.scene.layout.HBox(15);
         headerTitre.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
         headerTitre.setPadding(new javafx.geometry.Insets(0, 0, 15, 0));
 
-        // 1. L'icône (On met bien l'icône du patient !)
         try {
             javafx.scene.image.ImageView iconeFormulaire = new javafx.scene.image.ImageView(new javafx.scene.image.Image(getClass().getResourceAsStream("/images/icon_patient.png")));
             iconeFormulaire.setFitWidth(40);
@@ -1662,15 +1625,13 @@ public class MainApp extends Application {
         lblTitre.setStyle("-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #1b4332; -fx-effect: dropshadow(three-pass-box, rgba(255,255,255,0.8), 5, 0, 0, 0);");
         
         headerTitre.getChildren().add(lblTitre);
-        // ------------------------------------
 
         // Champs de texte pré-remplis
         TextField txtNom = new TextField(patient.getNom()); txtNom.getStyleClass().add("form-input-clean");
         TextField txtPrenom = new TextField(patient.getPrenom()); txtPrenom.getStyleClass().add("form-input-clean");
         TextField txtTel = new TextField(patient.getTelephone()); txtTel.getStyleClass().add("form-input-clean");
         TextField txtAdresse = new TextField(patient.getAdresse()); txtAdresse.getStyleClass().add("form-input-clean");
-        
-        // --- NOUVEAU : Champ Email pré-rempli ---
+    
         TextField txtEmail = new TextField(patient.getEmail()); 
         txtEmail.getStyleClass().add("form-input-clean");
         
@@ -1690,16 +1651,12 @@ public class MainApp extends Application {
         cbSang.setValue(patient.getGroupeSanguin());
         cbSang.getStyleClass().add("form-input-clean");
 
-
-        // Boucliers
         txtNom.textProperty().addListener((obs, oldV, newV) -> { if (!newV.matches("[a-zA-ZÀ-ÿ\\s\\-']*")) txtNom.setText(oldV); });
         txtPrenom.textProperty().addListener((obs, oldV, newV) -> { if (!newV.matches("[a-zA-ZÀ-ÿ\\s\\-']*")) txtPrenom.setText(oldV); });
         txtTel.textProperty().addListener((obs, oldV, newV) -> { if (!newV.matches("\\d*")) txtTel.setText(oldV); });
 
         Button btnEnregistrer = new Button("Enregistrer les modifications");
         btnEnregistrer.setMaxWidth(Double.MAX_VALUE);
-        
-        // 1. Style de base (Pilule Verte)
         btnEnregistrer.setStyle("-fx-background-color: #00A97F; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 15px; -fx-background-radius: 30px; -fx-padding: 12px; -fx-cursor: hand; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 5);");
         btnEnregistrer.setOnMouseEntered(e -> btnEnregistrer.setStyle("-fx-background-color: #00BF8F; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 15px; -fx-background-radius: 30px; -fx-padding: 12px; -fx-cursor: hand; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 15, 0, 0, 5);"));
         btnEnregistrer.setOnMouseExited(e -> btnEnregistrer.setStyle("-fx-background-color: #00A97F; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 15px; -fx-background-radius: 30px; -fx-padding: 12px; -fx-cursor: hand; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 5);"));
@@ -1713,7 +1670,6 @@ public class MainApp extends Application {
             String email = txtEmail.getText().trim();
             String password = txtPassword.getText();
 
-            // 2. SÉCURITÉ : Champs obligatoires
             if (nom.isEmpty() || prenom.isEmpty() || sexe == null || sang == null || password.isEmpty()) {
                 javafx.scene.control.Alert alerte = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.WARNING);
                 alerte.setTitle("Champs obligatoires");
@@ -1723,10 +1679,8 @@ public class MainApp extends Application {
                 return;
             }
             
-            // 3. MISE À JOUR (Avec l'e-mail en 8ème paramètre)
             boolean succes = DatabaseHandler.modifierPatient(patient.getIdPatient(),nom, prenom, dpDateNaissance.getValue(), sexe, sang, txtTel.getText(), txtAdresse.getText(), email, password);
             
-            // 4. DÉTECTEUR D'ERREUR
             if (succes) {
                 stage.close();
                 if (rootDashboard != null) rootDashboard.setCenter(creerVuePatients());
@@ -1743,7 +1697,6 @@ public class MainApp extends Application {
         cbSexe.prefWidthProperty().bind(ligneChoix.widthProperty().divide(2));
         cbSang.prefWidthProperty().bind(ligneChoix.widthProperty().divide(2));
 
-        // --- NOUVEAU : On ajoute txtEmail dans l'affichage ---
         layout.getChildren().addAll(
         		headerTitre, 
             new Label("Identité"), txtNom, txtPrenom, dpDateNaissance,
@@ -1938,8 +1891,6 @@ public class MainApp extends Application {
 
         Button btnEnregistrer = new Button("✓ Confirmer le rendez-vous");
         btnEnregistrer.setMaxWidth(Double.MAX_VALUE);
-        
-        // Couleur Gris Soft (#7F8C8D) pour l'administration
         btnEnregistrer.setStyle("-fx-background-color: #7F8C8D; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 15px; -fx-background-radius: 30px; -fx-padding: 12px; -fx-cursor: hand; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 10, 0, 0, 5);");
         btnEnregistrer.setOnMouseEntered(e -> btnEnregistrer.setStyle("-fx-background-color: #95A5A6; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 15px; -fx-background-radius: 30px; -fx-padding: 12px; -fx-cursor: hand; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 15, 0, 0, 5);"));
         btnEnregistrer.setOnMouseExited(e -> btnEnregistrer.setStyle("-fx-background-color: #7F8C8D; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 15px; -fx-background-radius: 30px; -fx-padding: 12px; -fx-cursor: hand; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 10, 0, 0, 5);"));
@@ -2023,7 +1974,7 @@ public class MainApp extends Application {
         btnAjouter.setOnAction(e -> afficherFormulaireRendezVous());
 
         barreOutils.getChildren().addAll(btnRetour,txtRecherche, spacer, btnModifier, btnSupprimer, btnAjouter);
-        // --- TABLEAU ---
+
         TableView<com.hopital.models.RendezVous> table = new TableView<>();
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 
@@ -2051,8 +2002,6 @@ public class MainApp extends Application {
         colMotif.setCellValueFactory(new javafx.scene.control.cell.PropertyValueFactory<>("motif"));
 
         table.getColumns().addAll(colDate, colPatient, colMedecin, colInfirmiers, colMotif);
-
-        // --- CHARGEMENT ET BARRE DE RECHERCHE INTELLIGENTE ---
         javafx.collections.ObservableList<com.hopital.models.RendezVous> listeRdv = DatabaseHandler.getTousLesRendezVous();
         javafx.collections.transformation.FilteredList<com.hopital.models.RendezVous> donneesFiltrees = new javafx.collections.transformation.FilteredList<>(listeRdv, b -> true);
 
@@ -2068,8 +2017,6 @@ public class MainApp extends Application {
             });
         });
         table.setItems(donneesFiltrees);
-
-        // --- ACTIONS DES BOUTONS ---
         btnSupprimer.setOnAction(e -> {
             com.hopital.models.RendezVous selection = table.getSelectionModel().getSelectedItem();
             if (selection == null) return;
@@ -2104,14 +2051,12 @@ public class MainApp extends Application {
         stage.setTitle("Modifier le Rendez-vous");
         stage.initModality(javafx.stage.Modality.APPLICATION_MODAL);
 
-        // --- 1. LE CONTENEUR PRINCIPAL ET LE FOND NOIR/GRIS ---
         javafx.scene.layout.VBox layout = new javafx.scene.layout.VBox(12);
         layout.setPadding(new javafx.geometry.Insets(20, 40, 25, 40));
         layout.getStyleClass().clear();
         layout.getStyleClass().add("form-fenetre_photo");
         layout.setStyle("-fx-background-image: url('/images/back_formulaire_noir.png'); -fx-background-size: cover;");
 
-        // --- 2. L'EN-TÊTE AVEC LE LOGO ET LE TITRE ---
         javafx.scene.layout.HBox headerTitre = new javafx.scene.layout.HBox(15);
         headerTitre.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
         headerTitre.setPadding(new javafx.geometry.Insets(0, 0, 15, 0));
@@ -2295,7 +2240,6 @@ public class MainApp extends Application {
         layout.setPadding(new javafx.geometry.Insets(30));
         layout.setStyle("-fx-background-image: url('/images/background_violet.png'); -fx-background-size: cover;");
 
-        // --- EN-TÊTE : TITRE ET RECHERCHE ---
         javafx.scene.layout.HBox entete = new javafx.scene.layout.HBox(20);
         entete.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
         Button btnRetour = creerBoutonRetour();
@@ -2307,7 +2251,6 @@ public class MainApp extends Application {
         javafx.scene.layout.Region ressort = new javafx.scene.layout.Region();
         javafx.scene.layout.HBox.setHgrow(ressort, javafx.scene.layout.Priority.ALWAYS);
 
-        // Barre de recherche Neon/Cyberpunk
         javafx.scene.layout.HBox searchBox = new javafx.scene.layout.HBox(5);
         searchBox.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
         searchBox.getStyleClass().add("search-container");
@@ -2321,7 +2264,6 @@ public class MainApp extends Application {
 
         entete.getChildren().addAll(btnRetour,titre, ressort, searchBox);
 
-        // --- LE TABLEAU ---
         javafx.scene.control.TableView<com.hopital.models.Administrateur> table = new javafx.scene.control.TableView<>();
         table.setColumnResizePolicy(javafx.scene.control.TableView.CONSTRAINED_RESIZE_POLICY);
         table.setStyle("-fx-background-radius: 10px; -fx-border-radius: 10px; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 5);");
@@ -2337,7 +2279,6 @@ public class MainApp extends Application {
 
         table.getColumns().addAll(colNom, colPrenom, colEmail);
 
-        // --- CHARGEMENT DES DONNÉES & FILTRE ---
         javafx.collections.ObservableList<com.hopital.models.Administrateur> listeAdmins = DatabaseHandler.getTousLesAdministrateurs();
         javafx.collections.transformation.FilteredList<com.hopital.models.Administrateur> listeFiltree = new javafx.collections.transformation.FilteredList<>(listeAdmins, p -> true);
         table.setItems(listeFiltree);
@@ -2352,7 +2293,6 @@ public class MainApp extends Application {
             });
         });
 
-        // --- BOUTONS D'ACTION (En bas) ---
         javafx.scene.layout.HBox actionsBox = new javafx.scene.layout.HBox(15);
         actionsBox.setAlignment(javafx.geometry.Pos.CENTER_RIGHT);
         actionsBox.setPadding(new javafx.geometry.Insets(10, 0, 0, 0));
@@ -2365,9 +2305,6 @@ public class MainApp extends Application {
         Button btnSupprimer = new Button("🗑️ Supprimer");
         btnSupprimer.getStyleClass().addAll("btn-action", "btn-supprimer");
 
-     
-        // Activer les boutons quand on clique sur une ligne
-     // Activer les boutons quand on clique sur une ligne
         table.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
             // LE MOUCHARD : Ça va écrire dans la console d'Eclipse
             System.out.println("🟢 CLIC DÉTECTÉ ! Admin : " + (newSelection != null ? newSelection.getNom() : "Vide"));
@@ -2376,12 +2313,11 @@ public class MainApp extends Application {
             btnModifier.setDisable(!aSelection);
             btnSupprimer.setDisable(!aSelection);
         });
-
-        // Les actions des boutons (on fera les formulaires juste après)
+        
         btnAjouter.setOnAction(e -> {
             afficherFormulaireAdmin(); 
         });
-     // --- Action MODIFIER ---
+
         btnModifier.setOnAction(e -> {
             com.hopital.models.Administrateur adminSelectionne = table.getSelectionModel().getSelectedItem();
             if (adminSelectionne != null) {
@@ -2389,7 +2325,6 @@ public class MainApp extends Application {
             }
         });
 
-        // --- Action SUPPRIMER avec sécurité ---
         btnSupprimer.setOnAction(e -> {
             com.hopital.models.Administrateur adminSelectionne = table.getSelectionModel().getSelectedItem();
             if (adminSelectionne != null) {
@@ -2409,7 +2344,6 @@ public class MainApp extends Application {
 
         actionsBox.getChildren().addAll(btnAjouter, btnModifier, btnSupprimer);
         
-        // Assemblage final
         layout.getChildren().addAll(entete, table, actionsBox);
         return layout;
     }
@@ -2418,15 +2352,12 @@ public class MainApp extends Application {
         stage.setTitle("Ajouter un Administrateur");
         stage.initModality(javafx.stage.Modality.APPLICATION_MODAL); 
         
-
-        // --- 1. LE CONTENEUR PRINCIPAL (Fond Violet/Gris) ---
         javafx.scene.layout.VBox layout = new javafx.scene.layout.VBox(15); 
         layout.setPadding(new javafx.geometry.Insets(25, 40, 25, 40));
         layout.getStyleClass().clear();
         layout.getStyleClass().add("form-fenetre_photo");
         layout.setStyle("-fx-background-image: url('/images/back_formulaire_violet.png'); -fx-background-size: cover;");
 
-        // --- 2. L'EN-TÊTE ---
         javafx.scene.layout.HBox headerTitre = new javafx.scene.layout.HBox(15);
         headerTitre.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
         headerTitre.setPadding(new javafx.geometry.Insets(0, 0, 15, 0));
@@ -2442,7 +2373,6 @@ public class MainApp extends Application {
         lblTitre.setStyle("-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #ffffff; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.8), 5, 0, 0, 0);");
         headerTitre.getChildren().add(lblTitre);
 
-        // --- 3. CATÉGORIE : IDENTITÉ ---
         Label lblIdentite = new Label("Identité du Superviseur");
         lblIdentite.setStyle("-fx-text-fill: #2c3e50; -fx-font-weight: bold; -fx-font-size: 15px; -fx-padding: 10 0 0 0;");
         
@@ -2460,7 +2390,6 @@ public class MainApp extends Application {
             if (!newV.matches("[a-zA-ZÀ-ÿ\\s\\-']*")) txtPrenom.setText(oldV);
         });
 
-        // --- 4. CATÉGORIE : AUTHENTIFICATION ---
         Label lblAuth = new Label("Authentification & Accès");
         lblAuth.setStyle("-fx-text-fill: #2c3e50; -fx-font-weight: bold; -fx-font-size: 15px; -fx-padding: 10 0 0 0;");
 
@@ -2468,12 +2397,10 @@ public class MainApp extends Application {
         txtEmail.setPromptText("Adresse e-mail (@hopital.com)"); 
         txtEmail.getStyleClass().add("form-input-clean");
 
-        // LA NOUVEAUTÉ : Le champ de mot de passe (les caractères sont cachés)
         javafx.scene.control.PasswordField txtMdp = new javafx.scene.control.PasswordField();
         txtMdp.setPromptText("Créer un mot de passe sécurisé");
         txtMdp.getStyleClass().add("form-input-clean");
 
-        // --- 5. LE BOUTON D'ENREGISTREMENT (Violet) ---
         javafx.scene.layout.Region spacer = new javafx.scene.layout.Region();
         javafx.scene.layout.VBox.setVgrow(spacer, javafx.scene.layout.Priority.ALWAYS);
 
@@ -2495,7 +2422,6 @@ public class MainApp extends Application {
                 return; 
             }
 
-            // Vérification stricte du domaine email pour les admins
             if (!email.endsWith("@hopital.com")) {
                 javafx.scene.control.Alert alerte = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.ERROR);
                 alerte.setContentText("Niveau d'accès refusé : Les administrateurs doivent utiliser une adresse @hopital.com");
@@ -2547,8 +2473,6 @@ public class MainApp extends Application {
         layout.getStyleClass().clear();
         layout.getStyleClass().add("form-fenetre_photo");
         layout.setStyle("-fx-background-image: url('/images/back_formulaire_violet.png'); -fx-background-size: cover;");
-        // --- EN-TÊTE ---
-        // --- 2. L'EN-TÊTE ---
         javafx.scene.layout.HBox headerTitre = new javafx.scene.layout.HBox(15);
         headerTitre.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
         headerTitre.setPadding(new javafx.geometry.Insets(0, 0, 15, 0));
@@ -2564,7 +2488,6 @@ public class MainApp extends Application {
         lblTitre.setStyle("-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #ffffff; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.8), 5, 0, 0, 0);");
         headerTitre.getChildren().add(lblTitre);
 
-        // --- CHAMPS PRÉ-REMPLIS ---
         Label lblIdentite = new Label("Identité du Superviseur");
         lblIdentite.setStyle("-fx-text-fill: #2c3e50; -fx-font-weight: bold; -fx-font-size: 15px; -fx-padding: 10 0 0 0;");
         
@@ -2582,7 +2505,6 @@ public class MainApp extends Application {
         TextField txtEmail = new TextField(admin.getEmail()); 
         txtEmail.getStyleClass().add("form-input-clean");
 
-        // --- BOUTON ENREGISTRER ---
         javafx.scene.layout.Region spacer = new javafx.scene.layout.Region();
         javafx.scene.layout.VBox.setVgrow(spacer, javafx.scene.layout.Priority.ALWAYS);
 
@@ -2604,7 +2526,6 @@ public class MainApp extends Application {
                 return; 
             }
             
-            // On sauvegarde !
             if (DatabaseHandler.modifierAdministrateur(admin.getIdAdmin(), txtNom.getText(), txtPrenom.getText(), email)) {
                 stage.close();
                 if (rootDashboard != null) rootDashboard.setCenter(creerVueAdministrateurs()); // Rafraîchit
@@ -2622,8 +2543,6 @@ public class MainApp extends Application {
     private javafx.scene.layout.VBox creerVueAccueil() {
         javafx.scene.layout.VBox layout = new javafx.scene.layout.VBox(30); // Espacement ajusté
         layout.setPadding(new javafx.geometry.Insets(30, 40, 30, 40));
-        
-        // Ton fond orange
         layout.setStyle("-fx-background-image: url('/images/background_orange.png'); -fx-background-size: cover; -fx-background-position: center center;");
 
         // ==========================================
@@ -2672,10 +2591,8 @@ public class MainApp extends Application {
         // ==========================================
         javafx.scene.layout.VBox zoneGraphique = new javafx.scene.layout.VBox(10);
         zoneGraphique.setPadding(new javafx.geometry.Insets(20));
-        // On met le graphique dans une "carte" blanche avec des bords arrondis et une ombre
         zoneGraphique.setStyle("-fx-background-color: rgba(255, 255, 255, 0.95); -fx-background-radius: 15px; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 15, 0, 0, 5);");
         
-        // Configuration des axes (X = Les catégories, Y = Les nombres)
         javafx.scene.chart.CategoryAxis axeX = new javafx.scene.chart.CategoryAxis();
         javafx.scene.chart.NumberAxis axeY = new javafx.scene.chart.NumberAxis();
         axeY.setLabel("Quantité / Effectif");
@@ -2685,7 +2602,6 @@ public class MainApp extends Application {
         graphiqueStats.setLegendVisible(false); // On cache la légende car les étiquettes en bas suffisent
         graphiqueStats.setPrefHeight(300); // Hauteur du graphique
         
-        // Ajout des vraies données (On réutilise les variables int calculées plus haut !)
         javafx.scene.chart.XYChart.Series<String, Number> donnees = new javafx.scene.chart.XYChart.Series<>();
         donnees.getData().add(new javafx.scene.chart.XYChart.Data<>("Patients", nbPatients));
         donnees.getData().add(new javafx.scene.chart.XYChart.Data<>("Médecins", nbMedecins));
@@ -2693,8 +2609,6 @@ public class MainApp extends Application {
         donnees.getData().add(new javafx.scene.chart.XYChart.Data<>("Rendez-vous", nbRdv));
 
         graphiqueStats.getData().add(donnees);
-        
-        // Ajout du graphique dans sa carte blanche
         zoneGraphique.getChildren().add(graphiqueStats);
 
         // ==========================================
@@ -2704,8 +2618,6 @@ public class MainApp extends Application {
         
         return layout;
     }
-
-    // Remarque : On a ajouté un 5ème paramètre "Runnable actionClic" pour dire à la carte quelle page ouvrir
     private javafx.scene.layout.VBox creerCarteStatistique(String titre, String valeur, String icone, String couleurHex, Runnable actionClic) {
         javafx.scene.layout.VBox carte = new javafx.scene.layout.VBox(8); // Espacement légèrement réduit
         carte.setAlignment(javafx.geometry.Pos.CENTER);
@@ -2723,65 +2635,46 @@ public class MainApp extends Application {
         Label lblTitre = new Label(titre);
         lblTitre.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #7f8c8d;");
 
-        // --- NOUVEAUTÉ : Le bouton "Voir info" ---
-        // Une ligne de séparation discrète
         javafx.scene.shape.Line separateur = new javafx.scene.shape.Line(0, 0, 150, 0);
         separateur.setStroke(javafx.scene.paint.Color.web("#ecf0f1"));
         separateur.setStrokeWidth(1.5);
         
         Button btnInfo = new Button("Voir info ➔");
-        // Style du bouton : Transparent, mais le texte prend la couleur de la carte
         btnInfo.setStyle("-fx-background-color: transparent; -fx-text-fill: " + couleurHex + "; -fx-font-size: 13px; -fx-font-weight: bold; -fx-cursor: hand;");
         
-        // Effet au survol du texte
         btnInfo.setOnMouseEntered(e -> btnInfo.setStyle("-fx-background-color: transparent; -fx-text-fill: #2c3e50; -fx-font-size: 13px; -fx-font-weight: bold; -fx-cursor: hand; -fx-underline: true;"));
         btnInfo.setOnMouseExited(e -> btnInfo.setStyle("-fx-background-color: transparent; -fx-text-fill: " + couleurHex + "; -fx-font-size: 13px; -fx-font-weight: bold; -fx-cursor: hand; -fx-underline: false;"));
-
-        // L'action au clic : ouvre la page demandée
         btnInfo.setOnAction(e -> actionClic.run());
         
-        // Pour une meilleure expérience, si on clique sur la carte entière, ça ouvre aussi la page !
         carte.setOnMouseClicked(e -> actionClic.run());
-
         carte.getChildren().addAll(lblIcone, lblValeur, lblTitre, separateur, btnInfo);
-
-        // Animation au survol de la carte
         carte.setOnMouseEntered(e -> {
-            carte.setStyle("-fx-background-color: #f8f9fa; -fx-background-radius: 15px; -fx-border-radius: 15px; -fx-border-width: 5px 0 0 0; -fx-border-color: " + couleurHex + "; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 20, 0, 0, 8); -fx-cursor: hand;");
-            carte.setTranslateY(-5);
+        carte.setStyle("-fx-background-color: #f8f9fa; -fx-background-radius: 15px; -fx-border-radius: 15px; -fx-border-width: 5px 0 0 0; -fx-border-color: " + couleurHex + "; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 20, 0, 0, 8); -fx-cursor: hand;");
+        carte.setTranslateY(-5);
         });
         carte.setOnMouseExited(e -> {
-            carte.setStyle("-fx-background-color: white; -fx-background-radius: 15px; -fx-border-radius: 15px; -fx-border-width: 5px 0 0 0; -fx-border-color: " + couleurHex + "; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 15, 0, 0, 5);");
-            carte.setTranslateY(0);
+        carte.setStyle("-fx-background-color: white; -fx-background-radius: 15px; -fx-border-radius: 15px; -fx-border-width: 5px 0 0 0; -fx-border-color: " + couleurHex + "; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 15, 0, 0, 5);");
+        carte.setTranslateY(0);
         });
 
         return carte;
     }
- // --- MÉTHODE OUTIL : CRÉER LE BOUTON RETOUR ANIMÉ ---
     private Button creerBoutonRetour() {
         Button btnRetour = new Button();
 
-        // 1. On dessine la flèche avec ton code SVG !
         javafx.scene.shape.SVGPath iconeFleche = new javafx.scene.shape.SVGPath();
         iconeFleche.setContent("M46 20.038c0-.7-.3-1.5-.8-2.1l-16-17c-1.1-1-3.2-1.4-4.4-.3-1.2 1.1-1.2 3.3 0 4.4l11.3 11.9H3c-1.7 0-3 1.3-3 3s1.3 3 3 3h33.1l-11.3 11.9c-1 1-1.2 3.3 0 4.4 1.2 1.1 3.3.8 4.4-.3l16-17c.5-.5.8-1.1.8-1.9z");
-        
-        // On fait pivoter la flèche pour qu'elle pointe vers la gauche (comme dans ton CSS)
         iconeFleche.setRotate(180); 
-        // On réduit un peu sa taille pour qu'elle rentre dans le cercle
         iconeFleche.setScaleX(0.35); 
         iconeFleche.setScaleY(0.35);
-        
-        // Couleur par défaut (Gris foncé pour s'adapter à ton fond clair)
         iconeFleche.setFill(javafx.scene.paint.Color.web("#2c3e50")); 
         btnRetour.setGraphic(iconeFleche);
 
-        // 2. Le style du cercle (Similaire à ton CSS)
         String styleNormal = "-fx-background-color: transparent; -fx-border-color: #2c3e50; -fx-border-width: 3px; -fx-border-radius: 50%; -fx-min-width: 45px; -fx-min-height: 45px; -fx-max-width: 45px; -fx-max-height: 45px; -fx-cursor: hand;";
         String styleHover = "-fx-background-color: transparent; -fx-border-color: #96daf0; -fx-border-width: 3px; -fx-border-radius: 50%; -fx-min-width: 45px; -fx-min-height: 45px; -fx-max-width: 45px; -fx-max-height: 45px; -fx-cursor: hand;";
 
         btnRetour.setStyle(styleNormal);
 
-        // 3. Les Animations au survol (La flèche change de couleur et glisse !)
         javafx.animation.TranslateTransition glissade = new javafx.animation.TranslateTransition(javafx.util.Duration.millis(200), iconeFleche);
         
         btnRetour.setOnMouseEntered(e -> {
@@ -2798,7 +2691,6 @@ public class MainApp extends Application {
             glissade.play();
         });
 
-        // 4. L'ACTION MAGIQUE : Retour au tableau de bord !
         btnRetour.setOnAction(e -> {
             rootDashboard.setCenter(creerVueAccueil());
         });
@@ -2836,7 +2728,6 @@ public class MainApp extends Application {
             "-fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 20, 0, 0, 10);"
         );
 
-        // --- A. L'En-tête ---
         Label lblIcone = new Label("👨‍⚕️");
         lblIcone.setStyle("-fx-font-size: 50px;");
         
@@ -2847,7 +2738,6 @@ public class MainApp extends Application {
         lblSousTitre.setStyle("-fx-font-size: 14px; -fx-text-fill: #7f8c8d; -fx-text-alignment: center;");
         lblSousTitre.setWrapText(true);
 
-        // --- B. Les Champs de Saisie ---
         String styleInput = "-fx-font-size: 15px; -fx-padding: 15px 20px; -fx-background-color: #f8f9fa; -fx-background-radius: 30px; -fx-border-radius: 30px; -fx-border-color: transparent;";
 
         javafx.scene.control.TextField txtEmail = new javafx.scene.control.TextField();
@@ -2858,19 +2748,16 @@ public class MainApp extends Application {
         txtPassword.setPromptText("Mot de passe");
         txtPassword.setStyle(styleInput);
 
-        // --- C. Mot de passe oublié ---
         Label lblOubli = new Label("Mot de passe oublié ?");
         lblOubli.setStyle("-fx-text-fill: #00A4D6; -fx-font-size: 14px; -fx-cursor: hand;");
         javafx.scene.layout.HBox conteneurOubli = new javafx.scene.layout.HBox(lblOubli);
         conteneurOubli.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
         conteneurOubli.setPadding(new javafx.geometry.Insets(0, 0, 0, 10));
 
-        // --- D. Gestion des Erreurs ---
         Label lblErreur = new Label("Identifiants incorrects !");
         lblErreur.setStyle("-fx-text-fill: #e74c3c; -fx-font-size: 13px; -fx-font-weight: bold;");
         lblErreur.setVisible(false);
 
-        // --- E. Le Bouton de Connexion ---
         Button btnConnexion = new Button("Se connecter");
         btnConnexion.setMaxWidth(Double.MAX_VALUE);
         String styleBoutonNormal = "-fx-background-color: #00A4D6; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 15px 0; -fx-background-radius: 30px; -fx-cursor: hand;";
@@ -2887,20 +2774,16 @@ public class MainApp extends Application {
                 lblErreur.setText("Veuillez remplir tous les champs.");
                 lblErreur.setVisible(true);
             } else {
-                // On vérifie dans le DatabaseHandler (renvoie id_medecin)
                 int idMedecin = DatabaseHandler.verifierLoginMedecin(email, password);
 
                 if (idMedecin != -1) {
                     lblErreur.setVisible(false);
                     System.out.println("TEST CONNEXION : Le médecin connecté a l'ID numéro " + idMedecinConnecte);
                     
-                    // 1. On mémorise l'ID du médecin qui vient de se connecter
                     idMedecinConnecte = idMedecin; 
                     
-                    // 2. ON APPELLE TA MÉTHODE POUR CRÉER LA PAGE DASHBOARD
                     creerPageDashboardMedecin(primaryStage);
                     
-                    // 3. ON CHANGE ENFIN D'ÉCRAN
                     primaryStage.setScene(sceneDashboardMedecin); 
                     
                 } else {
@@ -2910,7 +2793,6 @@ public class MainApp extends Application {
             }
         });
 
-        // --- F. Liens de retour ---
         Label lblTexteRetour = new Label("Ou retour à l'accueil");
         lblTexteRetour.setStyle("-fx-text-fill: #bdc3c7; -fx-font-size: 13px;");
         Label lblRetour = new Label("← Retour");
@@ -2921,7 +2803,6 @@ public class MainApp extends Application {
         zoneRetour.setAlignment(javafx.geometry.Pos.CENTER);
         zoneRetour.setPadding(new javafx.geometry.Insets(15, 0, 0, 0));
 
-        // Assemblage
         carteFormulaire.getChildren().addAll(lblIcone, lblTitre, lblSousTitre, txtEmail, txtPassword, conteneurOubli, lblErreur, btnConnexion, zoneRetour);
         
         Button btnRetourHaut = creerBoutonRetour();
@@ -2939,7 +2820,6 @@ public class MainApp extends Application {
     private void creerPageDashboardMedecin(Stage primaryStage) {
         rootDashboardMedecin = new javafx.scene.layout.BorderPane();
         
-        // --- 1. LE MENU LATÉRAL (SIDEBAR BLEU NUIT) ---
         javafx.scene.layout.VBox sidebar = new javafx.scene.layout.VBox(20);
         sidebar.setPadding(new javafx.geometry.Insets(20));
         sidebar.setPrefWidth(230);
@@ -2954,8 +2834,6 @@ public class MainApp extends Application {
         conteneurProfil.setAlignment(javafx.geometry.Pos.CENTER);
         conteneurProfil.setPadding(new javafx.geometry.Insets(10, 0, 30, 0)); 
         
-        // Boutons du menu
-     // --- Les Boutons du Menu ---
         Button btnMenuPlanning = new Button("📅 Mon Planning");
         btnMenuPlanning.setMaxWidth(Double.MAX_VALUE);
         btnMenuPlanning.setStyle("-fx-background-color: #34495e; -fx-text-fill: white; -fx-padding: 10px; -fx-cursor: hand;");
@@ -2964,7 +2842,6 @@ public class MainApp extends Application {
         btnMenuMesPatients.setMaxWidth(Double.MAX_VALUE);
         btnMenuMesPatients.setStyle("-fx-background-color: #34495e; -fx-text-fill: white; -fx-padding: 10px; -fx-cursor: hand;");
 
-        // 👇 LE NOUVEAU BOUTON : MES DOSSIERS (HISTORIQUE)
         Button btnMenuMesDossiers = new Button("🗂️ Mes Dossiers");
         btnMenuMesDossiers.setMaxWidth(Double.MAX_VALUE);
         btnMenuMesDossiers.setStyle("-fx-background-color: #34495e; -fx-text-fill: white; -fx-padding: 10px; -fx-cursor: hand;");
@@ -2976,7 +2853,6 @@ public class MainApp extends Application {
         javafx.scene.layout.Region espaceVide = new javafx.scene.layout.Region();
         javafx.scene.layout.VBox.setVgrow(espaceVide, javafx.scene.layout.Priority.ALWAYS);
 
-     // Ajoute btnMenuMesDossiers ici :
         sidebar.getChildren().addAll(
             conteneurProfil, 
             btnMenuPlanning, 
@@ -2986,7 +2862,6 @@ public class MainApp extends Application {
             btnDeconnexion
         );
         
-        // --- 2. ZONE CENTRALE (ACCUEIL) ---
         javafx.scene.layout.VBox zoneInitiale = new javafx.scene.layout.VBox(20);
         zoneInitiale.setAlignment(javafx.geometry.Pos.CENTER);
         zoneInitiale.setStyle("-fx-background-color: #f8f9fa;");
@@ -2998,20 +2873,14 @@ public class MainApp extends Application {
         
         zoneInitiale.getChildren().addAll(lblHello, lblInfo);
 
-        // --- 3. ACTIONS ---
-        // Quand on clique sur "Mes Patients", on ouvre le tableau !
-     // Action pour le nouveau bouton
         btnMenuMesDossiers.setOnAction(e -> rootDashboardMedecin.setCenter(creerVueMesDossiers()));
         btnMenuPlanning.setOnAction(e -> rootDashboardMedecin.setCenter(creerVuePlanningMedecin()));
         btnMenuMesPatients.setOnAction(e -> rootDashboardMedecin.setCenter(creerVueMesPatients()));
-        // Déconnexion
         btnDeconnexion.setOnAction(e -> {
             idMedecinConnecte = -1; // On efface la mémoire
             rootDashboardMedecin.setCenter(zoneInitiale); // On remet à zéro
             primaryStage.setScene(sceneRoles); // Retour au menu principal
         });
-
-        // --- 4. ASSEMBLAGE ---
         rootDashboardMedecin.setLeft(sidebar);
         rootDashboardMedecin.setCenter(zoneInitiale);
 
@@ -3026,13 +2895,11 @@ public class MainApp extends Application {
         vue.setPadding(new javafx.geometry.Insets(30));
         vue.setStyle("-fx-background-color: #f8f9fa;");
 
-        // --- EN-TÊTE ---
         Label lblTitre = new Label("🤒 Mes Consultations & Équipe");
         lblTitre.setStyle("-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;");
         Label lblSousTitre = new Label("Liste de vos rendez-vous et des infirmiers qui vous assistent aujourd'hui.");
         lblSousTitre.setStyle("-fx-font-size: 14px; -fx-text-fill: #7f8c8d;");
 
-        // --- TABLEAU (On utilise RendezVous pour avoir l'équipe) ---
         javafx.scene.control.TableView<com.hopital.models.RendezVous> table = new javafx.scene.control.TableView<>();
         table.setColumnResizePolicy(javafx.scene.control.TableView.CONSTRAINED_RESIZE_POLICY);
 
@@ -3042,20 +2909,14 @@ public class MainApp extends Application {
         javafx.scene.control.TableColumn<com.hopital.models.RendezVous, String> colMotif = new javafx.scene.control.TableColumn<>("Motif de visite");
         colMotif.setCellValueFactory(new javafx.scene.control.cell.PropertyValueFactory<>("motif"));
 
-        // LA COLONNE MAGIQUE POUR LES INFIRMIERS !
         javafx.scene.control.TableColumn<com.hopital.models.RendezVous, String> colEquipe = new javafx.scene.control.TableColumn<>("Équipe Infirmière");
         colEquipe.setCellValueFactory(new javafx.scene.control.cell.PropertyValueFactory<>("equipeInfirmiere"));
 
-        // On n'ajoute les colonnes qu'une seule fois !
         table.getColumns().addAll(colNom, colMotif, colEquipe);
-
-        // On charge les données
         table.setItems(DatabaseHandler.getPatientsPlanifiesDuMedecin(idMedecinConnecte));
 
-        // --- BOUTON D'ACTION ---
         Button btnOuvrirDossier = new Button("Ouvrir le Dossier Médical");
         btnOuvrirDossier.setStyle("-fx-background-color: #2980b9; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10px 20px; -fx-background-radius: 5px; -fx-cursor: hand;");
-        
         btnOuvrirDossier.setOnAction(e -> {
             System.out.println("1. Clic détecté !");
             com.hopital.models.RendezVous rdvSelectionne = table.getSelectionModel().getSelectedItem();
@@ -3067,7 +2928,6 @@ public class MainApp extends Application {
                 if (vraiPatient != null) {
                     System.out.println("3. Vrai patient trouvé : " + vraiPatient.getNom());
                     try {
-                        // C'EST ICI QU'ON APPELLE LA VUE AVEC LES 2 PARAMÈTRES
                         rootDashboardMedecin.setCenter(creerVueDossierMedical(vraiPatient, rdvSelectionne));
                         System.out.println("4. La page s'est ouverte avec succès !");
                     } catch (Exception ex) {
@@ -3143,11 +3003,9 @@ public class MainApp extends Application {
         Label lblTaches = new Label("👩‍⚕️ Assigner une tâche à l'équipe :");
         lblTaches.setStyle("-fx-font-weight: bold; -fx-text-fill: #e67e22;");
 
-        // Liste déroulante qui se remplit automatiquement avec les infirmiers du RDV
         javafx.scene.control.ComboBox<com.hopital.models.Infirmier> cbInfirmiers = new javafx.scene.control.ComboBox<>(DatabaseHandler.getInfirmiersDuRdv(rdv.getIdRdv()));
         cbInfirmiers.setPromptText("Choisir un infirmier...");
         
-        // Astuce pour que la ComboBox affiche "Nom Prénom" au lieu du code bizarre de l'objet Java
         cbInfirmiers.setConverter(new javafx.util.StringConverter<com.hopital.models.Infirmier>() {
             @Override public String toString(com.hopital.models.Infirmier inf) { return inf == null ? "" : inf.getNom() + " " + inf.getPrenom(); }
             @Override public com.hopital.models.Infirmier fromString(String s) { return null; }
@@ -3183,8 +3041,6 @@ public class MainApp extends Application {
         boxTache.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
         boxTache.setPadding(new javafx.geometry.Insets(0, 0, 15, 0));
 
-        // N'oublie pas d'ajouter lblTaches et boxTache dans le vueGauche.getChildren().addAll() !
-
         Label lblObservations = new Label("Observations / Symptômes :");
         lblObservations.setStyle("-fx-font-weight: bold;");
         javafx.scene.control.TextArea txtObservations = new javafx.scene.control.TextArea();
@@ -3203,7 +3059,6 @@ public class MainApp extends Application {
         txtPrescription.setPromptText("Listez les médicaments et la posologie...");
         txtPrescription.setPrefHeight(120);
 
-        // --- BOUTONS ---
         javafx.scene.layout.HBox barreBoutons = new javafx.scene.layout.HBox(20);
         barreBoutons.setAlignment(javafx.geometry.Pos.CENTER_RIGHT);
         barreBoutons.setPadding(new javafx.geometry.Insets(20, 0, 0, 0));
@@ -3247,7 +3102,6 @@ public class MainApp extends Application {
         lblTitreHist.setStyle("-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #34495e;");
         contenuHistorique.getChildren().add(lblTitreHist);
 
-        // On récupère la liste des anciens dossiers
         java.util.List<String[]> historique = DatabaseHandler.getHistoriquePatient(patient.getIdPatient());
 
         if (historique.isEmpty()) {
@@ -3275,8 +3129,7 @@ public class MainApp extends Application {
                 contenuHistorique.getChildren().add(carte);
             }
         }
-
-        // On met l'historique dans un ScrollPane pour pouvoir le faire défiler si le patient a beaucoup d'archives
+    
         javafx.scene.control.ScrollPane scrollHistorique = new javafx.scene.control.ScrollPane(contenuHistorique);
         scrollHistorique.setFitToWidth(true);
         scrollHistorique.setStyle("-fx-background-color: transparent; -fx-control-inner-background: #f8f9fa;");
@@ -3286,8 +3139,6 @@ public class MainApp extends Application {
         // =========================================================
         javafx.scene.control.SplitPane splitPane = new javafx.scene.control.SplitPane();
         splitPane.getItems().addAll(vueGauche, scrollHistorique);
-        
-        // La partie gauche prend 65% de l'espace, la partie droite 35%
         splitPane.setDividerPositions(0.65); 
 
         return splitPane;
@@ -3300,13 +3151,11 @@ public class MainApp extends Application {
         vue.setPadding(new javafx.geometry.Insets(30));
         vue.setStyle("-fx-background-color: #f4f7f6;"); // Un gris-bleu très léger pour différencier
 
-        // --- EN-TÊTE ---
         Label lblTitre = new Label("🗂️ Historique des Dossiers");
         lblTitre.setStyle("-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;");
         Label lblSousTitre = new Label("Consultez ici les dossiers médicaux que vous avez déjà validés.");
         lblSousTitre.setStyle("-fx-font-size: 14px; -fx-text-fill: #7f8c8d;");
 
-        // --- TABLEAU DES DOSSIERS TERMINÉS ---
         javafx.scene.control.TableView<com.hopital.models.Patient> tableDossiers = new javafx.scene.control.TableView<>();
         tableDossiers.setColumnResizePolicy(javafx.scene.control.TableView.CONSTRAINED_RESIZE_POLICY);
 
@@ -3316,18 +3165,12 @@ public class MainApp extends Application {
         javafx.scene.control.TableColumn<com.hopital.models.Patient, String> colPrenom = new javafx.scene.control.TableColumn<>("Prénom");
         colPrenom.setCellValueFactory(new javafx.scene.control.cell.PropertyValueFactory<>("prenom"));
 
-        // Plus tard, on pourra ajouter une colonne "Date de clôture" ou "Diagnostic"
         javafx.scene.control.TableColumn<com.hopital.models.Patient, String> colEmail = new javafx.scene.control.TableColumn<>("E-mail");
         colEmail.setCellValueFactory(new javafx.scene.control.cell.PropertyValueFactory<>("email"));
 
         tableDossiers.getColumns().addAll(colNom, colPrenom, colEmail);
-
-        // --- CHARGEMENT DES DONNÉES ---
-        // Pour l'instant, on laisse vide ou on charge une liste de test. 
-        // On connectera la requête SQL "WHERE statut = 'Terminé'" à la prochaine étape.
         tableDossiers.setItems(DatabaseHandler.getDossiersTerminesDuMedecin(idMedecinConnecte));
 
-        // --- BOUTON POUR REVOIR LE DOSSIER ---
         Button btnConsulter = new Button("📄 Voir le compte-rendu");
         btnConsulter.setStyle("-fx-background-color: #34495e; -fx-text-fill: white; -fx-padding: 10 20; -fx-cursor: hand;");
         
@@ -3367,7 +3210,6 @@ public class MainApp extends Application {
         vue.setPadding(new javafx.geometry.Insets(30));
         vue.setStyle("-fx-background-color: #f8f9fa;");
 
-        // --- TITRE ET DATE ---
         Label lblTitre = new Label("📅 Mon Planning du Jour");
         lblTitre.setStyle("-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;");
         
@@ -3377,16 +3219,12 @@ public class MainApp extends Application {
         
         System.out.println("TEST PLANNING : Recherche des patients pour l'ID " + idMedecinConnecte);
 
-        // --- ZONE DE STATISTIQUES (CARTES) ---
-     // --- ZONE DE STATISTIQUES (CARTES) ---
         javafx.scene.layout.HBox boxStats = new javafx.scene.layout.HBox(20);
         
-        // On récupère les chiffres en temps réel !
         int nbAttente = DatabaseHandler.getPatientsPlanifiesDuMedecin(idMedecinConnecte).size();
         int nbTermines = DatabaseHandler.getDossiersTerminesDuMedecin(idMedecinConnecte).size();
         int nbInfirmiers = DatabaseHandler.compterInfirmiersPourMedecin(idMedecinConnecte); // 👈 Le nouveau calcul
 
-        // On ajoute les 3 cartes
         boxStats.getChildren().addAll(
             creerCarteStat("Patients en attente", String.valueOf(nbAttente), "#3498db"),
             creerCarteStat("Dossiers clôturés", String.valueOf(nbTermines), "#2ecc71"),
@@ -3397,7 +3235,6 @@ public class MainApp extends Application {
         return vue;
     }
 
-    // Petite méthode utilitaire pour créer des belles cartes de stats
     private javafx.scene.layout.VBox creerCarteStat(String titre, String valeur, String couleur) {
         javafx.scene.layout.VBox carte = new javafx.scene.layout.VBox(10);
         carte.setPadding(new javafx.geometry.Insets(20));
@@ -3421,7 +3258,6 @@ public class MainApp extends Application {
         vue.setPadding(new javafx.geometry.Insets(25));
         vue.setStyle("-fx-background-color: white;");
 
-        // --- EN-TÊTE ---
         Label lblTitre = new Label("Compte Rendu : " + patient.getNom() + " " + patient.getPrenom());
         lblTitre.setStyle("-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;");
         
@@ -3430,7 +3266,6 @@ public class MainApp extends Application {
 
         javafx.scene.control.Separator sep = new javafx.scene.control.Separator();
 
-        // --- ZONES DE TEXTE (VERROUILLÉES) ---
         String styleZoneTexte = "-fx-control-inner-background: #f4f7f6; -fx-font-family: 'Segoe UI'; -fx-font-size: 14px;";
 
         Label lblObservations = new Label("Observations / Symptômes :");
@@ -3454,7 +3289,6 @@ public class MainApp extends Application {
         txtPrescription.setEditable(false); 
         txtPrescription.setStyle(styleZoneTexte);
         
-     // --- SECTION : TÂCHES INFIRMIÈRES ARCHIVÉES ---
         Label lblTitreTaches = new Label("📋 Tâches assignées à l'équipe :");
         lblTitreTaches.setStyle("-fx-font-weight: bold; -fx-margin-top: 10px;");
         
@@ -3462,7 +3296,6 @@ public class MainApp extends Application {
         boxTachesArchivees.setPadding(new javafx.geometry.Insets(10));
         boxTachesArchivees.setStyle("-fx-background-color: #fdf2e9; -fx-border-color: #e67e22; -fx-border-radius: 5;");
 
-        // On récupère les tâches depuis la base de données
         java.util.List<String[]> listeTaches = DatabaseHandler.getTachesDossierArchive(patient.getIdPatient(), idMedecinConnecte);
 
         if (listeTaches.isEmpty()) {
@@ -3475,17 +3308,14 @@ public class MainApp extends Application {
             }
         }
 
-     // --- BOUTONS (RETOUR + IMPRIMER) ---
         Button btnRetour = new Button("⬅ Retour aux archives");
         btnRetour.setStyle("-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-cursor: hand;");
         btnRetour.setOnAction(e -> rootDashboardMedecin.setCenter(creerVueMesDossiers()));
 
-        // LE NOUVEAU BOUTON MAGIQUE !
         Button btnImprimer = new Button("🖨️ Imprimer l'Ordonnance");
         btnImprimer.setStyle("-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-cursor: hand;");
         
         btnImprimer.setOnAction(e -> {
-            // On récupère le texte qui est dans la zone de prescription (qui vient du tableau contenuDossier[2])
             String textePrescription = txtPrescription.getText();
             
             if (textePrescription == null || textePrescription.trim().isEmpty()) {
@@ -3493,7 +3323,6 @@ public class MainApp extends Application {
                 alerte.setContentText("L'ordonnance est vide, rien à imprimer !");
                 alerte.show();
             } else {
-                // On appelle notre méthode de création de PDF !
                 genererOrdonnancePDF(patient, textePrescription);
             }
         });
@@ -3512,7 +3341,6 @@ public class MainApp extends Application {
     // ==========================================
     private void genererOrdonnancePDF(com.hopital.models.Patient patient, String textePrescription) {
         try {
-            // 1. Nom du fichier (Il va se créer dans le dossier de ton projet)
             String nomFichier = "Ordonnance_" + patient.getNom() + "_" + patient.getPrenom() + ".pdf";
             
             com.itextpdf.text.Document document = new com.itextpdf.text.Document();
@@ -3520,20 +3348,17 @@ public class MainApp extends Application {
             
             document.open();
             
-            // 2. En-tête de l'hôpital (en gras et centré)
             com.itextpdf.text.Font fontTitre = new com.itextpdf.text.Font(com.itextpdf.text.Font.FontFamily.HELVETICA, 22, com.itextpdf.text.Font.BOLD, com.itextpdf.text.BaseColor.BLUE);
             com.itextpdf.text.Paragraph titre = new com.itextpdf.text.Paragraph("HÔPITAL MOUTAWAKIL", fontTitre);
             titre.setAlignment(com.itextpdf.text.Element.ALIGN_CENTER);
             document.add(titre);
             
-            // 3. Informations du patient et date
             document.add(new com.itextpdf.text.Paragraph("\n---------------------------------------------------------------------------------------------------\n"));
             document.add(new com.itextpdf.text.Paragraph("Date : " + java.time.LocalDate.now().toString()));
             document.add(new com.itextpdf.text.Paragraph("Patient : " + patient.getNom() + " " + patient.getPrenom()));
             document.add(new com.itextpdf.text.Paragraph("Sexe : " + patient.getSexe() + " | Groupe sanguin : " + patient.getGroupeSanguin()));
             document.add(new com.itextpdf.text.Paragraph("---------------------------------------------------------------------------------------------------\n\n"));
             
-            // 4. Le contenu de l'ordonnance
             com.itextpdf.text.Font fontSousTitre = new com.itextpdf.text.Font(com.itextpdf.text.Font.FontFamily.HELVETICA, 16, com.itextpdf.text.Font.BOLD);
             document.add(new com.itextpdf.text.Paragraph("PRESCRIPTION MÉDICALE :\n\n", fontSousTitre));
             
@@ -3545,7 +3370,6 @@ public class MainApp extends Application {
             
             document.close();
             
-            // Alerte de succès pour le médecin
             javafx.scene.control.Alert alerte = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
             alerte.setTitle("Succès");
             alerte.setHeaderText("Impression terminée !");
@@ -3572,7 +3396,6 @@ public class MainApp extends Application {
         bgView.fitWidthProperty().bind(primaryStage.widthProperty());
         bgView.fitHeightProperty().bind(primaryStage.heightProperty());
 
-        // --- 2. La carte du formulaire (Effet Verre / Glassmorphism) ---
         javafx.scene.layout.VBox vueLogin = new javafx.scene.layout.VBox(25);
         vueLogin.setAlignment(javafx.geometry.Pos.CENTER);
         vueLogin.setPadding(new javafx.geometry.Insets(40));
@@ -3581,7 +3404,6 @@ public class MainApp extends Application {
         // Fond blanc semi-transparent avec bords arrondis et ombre douce
         vueLogin.setStyle("-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 20, 0, 0, 10);");
 
-        // --- Icône et Titre ---
         javafx.scene.image.ImageView iconeInfirmier = new javafx.scene.image.ImageView(new javafx.scene.image.Image(getClass().getResourceAsStream("/images/infirmier.png")));
         iconeInfirmier.setFitWidth(80);
         iconeInfirmier.setPreserveRatio(true);
@@ -3592,10 +3414,8 @@ public class MainApp extends Application {
         javafx.scene.control.Label lblSousTitre = new javafx.scene.control.Label("Veuillez vous identifier");
         lblSousTitre.setStyle("-fx-font-size: 14px; -fx-text-fill: #7f8c8d; -fx-padding: -10 0 10 0;");
 
-        // --- Styles modernes pour les champs ---
         String styleChamp = "-fx-background-radius: 25; -fx-padding: 12px 15px; -fx-font-size: 14px; -fx-border-radius: 25; -fx-border-color: #bdc3c7; -fx-background-color: #f8f9fa;";
 
-        // --- Formulaire ---
         javafx.scene.control.TextField txtEmail = new javafx.scene.control.TextField();
         txtEmail.setPromptText("Adresse E-mail");
         txtEmail.setMaxWidth(300);
@@ -3606,7 +3426,6 @@ public class MainApp extends Application {
         txtPassword.setMaxWidth(300);
         txtPassword.setStyle(styleChamp);
 
-        // --- Boutons ---
         javafx.scene.control.Button btnConnexion = new javafx.scene.control.Button("Se connecter");
         // Bouton arrondi, couleur verte moderne
         btnConnexion.setStyle("-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 15px; -fx-padding: 12px 20px; -fx-background-radius: 25; -fx-cursor: hand;");
@@ -3615,7 +3434,6 @@ public class MainApp extends Application {
         javafx.scene.control.Button btnRetour = new javafx.scene.control.Button("← Retour à l'accueil");
         btnRetour.setStyle("-fx-background-color: transparent; -fx-text-fill: #95a5a6; -fx-font-weight: bold; -fx-font-size: 13px; -fx-cursor: hand;");
 
-        // --- Actions ---
         btnRetour.setOnAction(e -> primaryStage.setScene(sceneRoles));
 
         btnConnexion.setOnAction(e -> {
@@ -3632,7 +3450,6 @@ public class MainApp extends Application {
                     idInfirmierConnecte = inf.getIdinf();
                     
                     System.out.println("3. Création de la page Dashboard en cours (chargement des images)...");
-                    // C'est souvent ici que ça bloque si une image est introuvable !
                     javafx.scene.Scene sceneDashboard = creerPageDashboardInfirmier(primaryStage);
                     
                     System.out.println("4. Changement d'écran...");
@@ -3648,10 +3465,8 @@ public class MainApp extends Application {
             }
         });
 
-        // On rassemble tout dans la carte
         vueLogin.getChildren().addAll(iconeInfirmier, lblTitre, lblSousTitre, txtEmail, txtPassword, btnConnexion, btnRetour);
         
-        // --- 3. Le conteneur principal (StackPane superpose la carte sur l'image) ---
         javafx.scene.layout.StackPane rootLogin = new javafx.scene.layout.StackPane();
         rootLogin.getChildren().addAll(bgView, vueLogin);
 
@@ -3665,7 +3480,6 @@ public class MainApp extends Application {
     private javafx.scene.Scene creerPageDashboardInfirmier(javafx.stage.Stage primaryStage) {
         javafx.scene.layout.StackPane mainStack = new javafx.scene.layout.StackPane();
         
-        // --- 1. IMAGE DE FOND GLOBALE ---
         javafx.scene.image.ImageView imgBgView = new javafx.scene.image.ImageView(
             new javafx.scene.image.Image(getClass().getResourceAsStream("/images/background_vert.png"))
         );
@@ -3675,7 +3489,6 @@ public class MainApp extends Application {
         rootDashboardInfirmier = new javafx.scene.layout.BorderPane();
         rootDashboardInfirmier.setStyle("-fx-background-color: transparent;");
 
-        // --- 2. MENU LATÉRAL (SIDEBAR) ---
         javafx.scene.layout.VBox sidebar = new javafx.scene.layout.VBox(15);
         sidebar.setPadding(new javafx.geometry.Insets(40, 20, 40, 20));
         sidebar.setPrefWidth(260);
@@ -3687,7 +3500,6 @@ public class MainApp extends Application {
         )));
         sidebar.setStyle("-fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 15, 0, 0, 0);");
 
-        // Titre "Espace Infirmier"
         javafx.scene.control.Label lblTitreSidebar = new javafx.scene.control.Label("Espace Infirmier");
         lblTitreSidebar.setStyle("-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 3, 0, 1, 1);");
         
@@ -3695,9 +3507,6 @@ public class MainApp extends Application {
         conteneurProfil.setAlignment(javafx.geometry.Pos.CENTER);
         conteneurProfil.setPadding(new javafx.geometry.Insets(0, 0, 40, 0));
 
-        // --- 3. STYLES DES BOUTONS (ÉCRITURE EN VERT) ---
-        
-        // Style pour le bouton NON sélectionné (Texte vert clair pour être visible sur le fond)
         String styleBoutonVertClair = "-fx-background-color: transparent; " +
                                      "-fx-text-fill: #2ecc71; " + // <--- VERT ICI
                                      "-fx-font-size: 16px; -fx-font-weight: bold; " +
@@ -3722,12 +3531,10 @@ public class MainApp extends Application {
         javafx.scene.layout.Region espaceVide = new javafx.scene.layout.Region();
         javafx.scene.layout.VBox.setVgrow(espaceVide, javafx.scene.layout.Priority.ALWAYS);
 
-        // Bouton déconnexion (On le laisse en rouge pour la sécurité)
         javafx.scene.control.Button btnDeconnexion = new javafx.scene.control.Button("🚪  Déconnexion");
         btnDeconnexion.setMaxWidth(Double.MAX_VALUE);
         btnDeconnexion.setStyle("-fx-background-color: #c0392b; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 12; -fx-cursor: hand;");
 
-        // --- ACTIONS ---
         btnMenuTaches.setOnAction(e -> {
             btnMenuTaches.setStyle(styleBoutonActifVert);
             btnMenuHistorique.setStyle(styleBoutonVertClair);
@@ -3760,7 +3567,6 @@ public class MainApp extends Application {
     private javafx.scene.layout.HBox creerVueConstantesInfirmier() {
         javafx.scene.layout.HBox vuePrincipale = new javafx.scene.layout.HBox(30);
         vuePrincipale.setPadding(new javafx.geometry.Insets(40));
-        // 1. Fond transparent pour laisser apparaître l'image de fond globale
         vuePrincipale.setStyle("-fx-background-color: transparent;");
 
         // =======================================
@@ -3768,7 +3574,6 @@ public class MainApp extends Application {
         // =======================================
         javafx.scene.layout.VBox partieGauche = new javafx.scene.layout.VBox(15);
         partieGauche.setPrefWidth(450);
-        // Effet carte semi-transparente (Glassmorphism)
         partieGauche.setStyle("-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 15; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 15, 0, 0, 5);");
 
         javafx.scene.control.Label lblTitre = new javafx.scene.control.Label("🩺 Patients du jour");
@@ -3794,7 +3599,6 @@ public class MainApp extends Application {
         // =======================================
         javafx.scene.layout.VBox partieDroite = new javafx.scene.layout.VBox(20);
         partieDroite.setPadding(new javafx.geometry.Insets(30));
-        // Effet carte semi-transparente
         partieDroite.setStyle("-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 15, 0, 0, 5);");
         partieDroite.setPrefWidth(400);
 
@@ -3804,7 +3608,6 @@ public class MainApp extends Application {
         javafx.scene.control.Label lblPatientSelect = new javafx.scene.control.Label("Sélectionnez un patient dans la liste...");
         lblPatientSelect.setStyle("-fx-text-fill: #7f8c8d; -fx-font-style: italic;");
 
-        // Style moderne pour les TextFields (Arrondis)
         String styleInputField = "-fx-background-radius: 20; -fx-padding: 10 15; -fx-border-radius: 20; -fx-border-color: #dcdde1; -fx-background-color: #fafafa; -fx-font-size: 14px;";
 
         javafx.scene.control.TextField txtPoids = new javafx.scene.control.TextField();
@@ -3829,7 +3632,6 @@ public class MainApp extends Application {
         btnEnregistrer.setMaxWidth(Double.MAX_VALUE);
         btnEnregistrer.setDisable(true); 
 
-        // Événement quand on clique sur un patient dans le tableau
         table.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
             if (newSelection != null) {
                 lblPatientSelect.setText("Patient : " + newSelection.getNomCompletPatient());
@@ -3838,7 +3640,6 @@ public class MainApp extends Application {
             }
         });
 
-        // Événement du bouton Enregistrer (AVEC SÉCURITÉ OBLIGATOIRE)
         btnEnregistrer.setOnAction(e -> {
             com.hopital.models.RendezVous rdv = table.getSelectionModel().getSelectedItem();
             
@@ -3891,10 +3692,8 @@ public class MainApp extends Application {
         // 1. Fond transparent pour laisser apparaître l'image de fond globale
         vuePrincipale.setStyle("-fx-background-color: transparent;");
 
-        // --- GAUCHE : TABLEAU ---
         javafx.scene.layout.VBox partieGauche = new javafx.scene.layout.VBox(15);
         partieGauche.setPrefWidth(550);
-        // Effet carte semi-transparente (Glassmorphism)
         partieGauche.setStyle("-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 15; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 15, 0, 0, 5);");
 
         javafx.scene.control.Label lblTitre = new javafx.scene.control.Label("📋 Mes Tâches en cours");
@@ -3914,7 +3713,6 @@ public class MainApp extends Application {
         table.setItems(DatabaseHandler.getTachesPourInfirmier(idInfirmierConnecte));
         partieGauche.getChildren().addAll(lblTitre, table);
 
-        // --- DROITE : FORMULAIRE MODERNE ---
         javafx.scene.layout.VBox partieDroite = new javafx.scene.layout.VBox(18);
         partieDroite.setPadding(new javafx.geometry.Insets(30));
         // Effet carte semi-transparente
@@ -3924,7 +3722,6 @@ public class MainApp extends Application {
         javafx.scene.control.Label lblDetailsTitre = new javafx.scene.control.Label("Détails & Constantes");
         lblDetailsTitre.setStyle("-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #16a085;");
 
-        // Style moderne pour les TextFields
         String styleInput = "-fx-background-radius: 20; -fx-padding: 10px 15px; -fx-border-radius: 20; -fx-border-color: #dcdde1; -fx-background-color: #fafafa;";
 
         javafx.scene.control.TextField txtPoids = new javafx.scene.control.TextField(); txtPoids.setPromptText("Ex: 75"); txtPoids.setStyle(styleInput);
@@ -3933,7 +3730,6 @@ public class MainApp extends Application {
         javafx.scene.control.TextField txtRythme = new javafx.scene.control.TextField(); txtRythme.setPromptText("Ex: 80"); txtRythme.setStyle(styleInput);
 
         javafx.scene.control.Button btnValider = new javafx.scene.control.Button("✅ Enregistrer & Terminer la tâche");
-        // Bouton vert vif, arrondi
         btnValider.setStyle("-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 12px; -fx-background-radius: 25; -fx-cursor: hand;");
         btnValider.setMaxWidth(Double.MAX_VALUE);
 
@@ -3986,7 +3782,6 @@ public class MainApp extends Application {
         vuePrincipale.setPadding(new javafx.geometry.Insets(40));
         vuePrincipale.setStyle("-fx-background-color: transparent;");
 
-        // --- GAUCHE : TABLEAU ---
         javafx.scene.layout.VBox partieGauche = new javafx.scene.layout.VBox(15);
         partieGauche.setPrefWidth(550);
 
@@ -4012,7 +3807,6 @@ public class MainApp extends Application {
         table.setItems(DatabaseHandler.getHistoriqueTachesInfirmier(idInfirmierConnecte));
         partieGauche.getChildren().addAll(lblTitre, table);
 
-        // --- DROITE : FORMULAIRE MODERNE ---
         javafx.scene.layout.VBox partieDroite = new javafx.scene.layout.VBox(15);
         partieDroite.setPadding(new javafx.geometry.Insets(30));
         partieDroite.setStyle("-fx-background-color: white; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 15, 0, 0, 5);");
@@ -4082,9 +3876,6 @@ public class MainApp extends Application {
  // ==========================================
     // PAGE DE CONNEXION : PATIENT
     // ==========================================
- // ==========================================
-    // PAGE DE CONNEXION : PATIENT (DESIGN VIOLET)
-    // ==========================================
     private void creerPageLoginPatient(javafx.stage.Stage primaryStage) {
         // 1. L'arrière-plan (Image médicale verte)
         javafx.scene.image.Image imageFond = new javafx.scene.image.Image(getClass().getResourceAsStream("/images/background_violet.png"));
@@ -4092,7 +3883,6 @@ public class MainApp extends Application {
         bgView.fitWidthProperty().bind(primaryStage.widthProperty());
         bgView.fitHeightProperty().bind(primaryStage.heightProperty());
 
-        // 2. La carte du formulaire (Glassmorphism)
         javafx.scene.layout.VBox vueLogin = new javafx.scene.layout.VBox(25);
         vueLogin.setAlignment(javafx.geometry.Pos.CENTER);
         vueLogin.setPadding(new javafx.geometry.Insets(40));
@@ -4101,19 +3891,16 @@ public class MainApp extends Application {
         // Design : Fond blanc semi-transparent, bords très arrondis et ombre douce
         vueLogin.setStyle("-fx-background-color: rgba(255, 255, 255, 0.92); -fx-background-radius: 30; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 20, 0, 0, 10);");
 
-        // --- Icône du Patient ---
         javafx.scene.image.ImageView iconePatient = new javafx.scene.image.ImageView(new javafx.scene.image.Image(getClass().getResourceAsStream("/images/patient.png")));
         iconePatient.setFitWidth(100); // Taille de l'icône
         iconePatient.setPreserveRatio(true);
         
-        // Titres
         javafx.scene.control.Label lblTitre = new javafx.scene.control.Label("Espace Patient");
         lblTitre.setStyle("-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;");
 
         javafx.scene.control.Label lblSousTitre = new javafx.scene.control.Label("Veuillez vous identifier");
         lblSousTitre.setStyle("-fx-font-size: 14px; -fx-text-fill: #7f8c8d; -fx-padding: -10 0 10 0;");
 
-        // Styles des champs de texte (Arrondis)
         String styleChamp = "-fx-background-radius: 25; -fx-padding: 12px 15px; -fx-font-size: 14px; -fx-border-radius: 25; -fx-border-color: #bdc3c7; -fx-background-color: #f8f9fa;";
 
         javafx.scene.control.TextField txtEmail = new javafx.scene.control.TextField();
@@ -4126,20 +3913,18 @@ public class MainApp extends Application {
         txtPassword.setMaxWidth(300);
         txtPassword.setStyle(styleChamp);
 
-        // --- BOUTON VIOLET ---
         javafx.scene.control.Button btnConnexion = new javafx.scene.control.Button("Se connecter");
         // Couleur Violette moderne (#8e44ad)
         btnConnexion.setStyle("-fx-background-color: #8e44ad; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 15px; -fx-padding: 12px 20px; -fx-background-radius: 25; -fx-cursor: hand;");
         btnConnexion.setMaxWidth(300);
         
-        // Effet de survol pour le bouton (devient un peu plus clair au survol)
         btnConnexion.setOnMouseEntered(e -> btnConnexion.setStyle("-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 15px; -fx-padding: 12px 20px; -fx-background-radius: 25; -fx-cursor: hand;"));
         btnConnexion.setOnMouseExited(e -> btnConnexion.setStyle("-fx-background-color: #8e44ad; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 15px; -fx-padding: 12px 20px; -fx-background-radius: 25; -fx-cursor: hand;"));
 
         javafx.scene.control.Button btnRetour = new javafx.scene.control.Button("← Retour à l'accueil");
         btnRetour.setStyle("-fx-background-color: transparent; -fx-text-fill: #95a5a6; -fx-font-weight: bold; -fx-font-size: 13px; -fx-cursor: hand;");
 
-        // Actions
+        
         btnRetour.setOnAction(e -> primaryStage.setScene(sceneRoles));
 
         btnConnexion.setOnAction(e -> {
@@ -4156,10 +3941,8 @@ public class MainApp extends Application {
             }
         });
 
-        // On rassemble tout dans la carte
         vueLogin.getChildren().addAll(iconePatient, lblTitre, lblSousTitre, txtEmail, txtPassword, btnConnexion, btnRetour);
         
-        // 3. Superposition sur l'image de fond
         javafx.scene.layout.StackPane rootLogin = new javafx.scene.layout.StackPane();
         rootLogin.getChildren().addAll(bgView, vueLogin);
 
@@ -4171,7 +3954,6 @@ public class MainApp extends Application {
     private javafx.scene.Scene creerPageDashboardPatient(javafx.stage.Stage primaryStage, String nomPatient) {
         javafx.scene.layout.StackPane mainStack = new javafx.scene.layout.StackPane();
         
-        // Image de fond globale
         javafx.scene.image.ImageView imgBgView = new javafx.scene.image.ImageView(new javafx.scene.image.Image(getClass().getResourceAsStream("/images/background_violet.png")));
         imgBgView.fitWidthProperty().bind(primaryStage.widthProperty());
         imgBgView.fitHeightProperty().bind(primaryStage.heightProperty());
@@ -4187,11 +3969,7 @@ public class MainApp extends Application {
         javafx.scene.image.Image imgSidebar = new javafx.scene.image.Image(getClass().getResourceAsStream("/images/back_formulaire_violet.png"));
         sidebar.setBackground(new javafx.scene.layout.Background(new javafx.scene.layout.BackgroundImage(imgSidebar, null, null, null, new javafx.scene.layout.BackgroundSize(1.0, 1.0, true, true, false, true))));
         sidebar.setStyle("-fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 15, 0, 0, 0);");
-
-        // --- PROFIL AVEC ICÔNE ---
         
-        // 1. Chargement de l'icône patient
-        //
         javafx.scene.image.ImageView imgIconePatient = new javafx.scene.image.ImageView(new javafx.scene.image.Image(getClass().getResourceAsStream("/images/patient.png")));
         imgIconePatient.setFitWidth(80); // Ajuste la taille de l'icône (ex: 80px de large)
         imgIconePatient.setPreserveRatio(true);
@@ -4201,20 +3979,15 @@ public class MainApp extends Application {
         javafx.scene.control.Label lblTitreSidebar = new javafx.scene.control.Label("Espace Patient");
         lblTitreSidebar.setStyle("-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 3, 0, 1, 1);");
         
-        // Nom du patient
         javafx.scene.control.Label lblNom = new javafx.scene.control.Label(nomPatient);
         lblNom.setStyle("-fx-font-size: 14px; -fx-text-fill: #e8f8f5;");
 
-        // 2. Création du conteneur profil en ajoutant l'icône au début
-        //
+        
         javafx.scene.layout.VBox conteneurProfil = new javafx.scene.layout.VBox(10, imgIconePatient, lblTitreSidebar, lblNom);
         conteneurProfil.setAlignment(javafx.geometry.Pos.CENTER);
-        // On augmente légèrement le padding supérieur pour descendre un peu l'icône du bord de la fenêtre
         conteneurProfil.setPadding(new javafx.geometry.Insets(20, 0, 40, 0));
 
-        // ... (le reste des styles de boutons : Écriture Verte reste inchangé) ...
 
-        // Styles boutons (Écriture Verte)
         String styleBoutonVertClair = "-fx-background-color: transparent; -fx-text-fill: #2ecc71; -fx-font-size: 16px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 15px 20px; -fx-cursor: hand;";
         String styleBoutonActifVert = "-fx-background-color: rgba(255, 255, 255, 0.9); -fx-text-fill: #27ae60; -fx-font-size: 16px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 15px 20px; -fx-background-radius: 10; -fx-border-color: #27ae60; -fx-border-width: 0 0 0 5; -fx-border-radius: 5;";
 
@@ -4233,14 +4006,12 @@ public class MainApp extends Application {
         btnDeconnexion.setMaxWidth(Double.MAX_VALUE);
         btnDeconnexion.setStyle("-fx-background-color: #c0392b; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 12; -fx-cursor: hand;");
         
-     // Action du bouton "Mon Dossier"
         btnMenuDossier.setOnAction(e -> {
             btnMenuDossier.setStyle(styleBoutonActifVert); // Actif
             btnMenuRdv.setStyle(styleBoutonVertClair); // Inactif
             rootDashboardPatient.setCenter(creerVueDossierPatient());
         });
 
-        // Et remplace la vue temporaire par défaut par "Mon Dossier"
         rootDashboardPatient.setCenter(creerVueDossierPatient());
         btnMenuRdv.setOnAction(e -> {
             btnMenuRdv.setStyle(styleBoutonActifVert); // Passe en mode sélectionné
@@ -4248,7 +4019,6 @@ public class MainApp extends Application {
             rootDashboardPatient.setCenter(creerVueRdvPatient()); // Affiche le tableau !
         });
         
-        // Optionnel : Tu peux aussi décider d'afficher cette vue par défaut au démarrage
         rootDashboardPatient.setCenter(creerVueRdvPatient());
         // Actions
         btnDeconnexion.setOnAction(e -> {
@@ -4256,12 +4026,9 @@ public class MainApp extends Application {
             primaryStage.setScene(sceneRoles); 
         });
 
-        // (On ajoutera les actions des menus Dossier et Rdv plus tard)
-
         sidebar.getChildren().addAll(conteneurProfil, btnMenuDossier, btnMenuRdv, espaceVide, btnDeconnexion);
         rootDashboardPatient.setLeft(sidebar);
 
-        // Vue temporaire en attendant qu'on la code
         javafx.scene.control.Label lblTemp = new javafx.scene.control.Label("Bienvenue dans votre Espace Patient !");
         lblTemp.setStyle("-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;");
         rootDashboardPatient.setCenter(new javafx.scene.layout.StackPane(lblTemp));
@@ -4284,10 +4051,8 @@ public class MainApp extends Application {
         carte.setStyle("-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 15, 0, 0, 5);");
 
         javafx.scene.control.Label lblTitre = new javafx.scene.control.Label("📅 Historique de mes Rendez-vous");
-        // Titre en violet foncé
         lblTitre.setStyle("-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #8e44ad;");
 
-        // --- Tableau ---
         javafx.scene.control.TableView<String[]> table = new javafx.scene.control.TableView<>();
         table.setColumnResizePolicy(javafx.scene.control.TableView.CONSTRAINED_RESIZE_POLICY);
         table.setStyle("-fx-background-radius: 10; -fx-border-radius: 10;");
@@ -4320,11 +4085,9 @@ public class MainApp extends Application {
         vuePrincipale.setPadding(new javafx.geometry.Insets(40));
         vuePrincipale.setStyle("-fx-background-color: transparent;");
 
-        // --- Titre de la page ---
         javafx.scene.control.Label lblTitre = new javafx.scene.control.Label("📁 Mon Dossier Médical");
         lblTitre.setStyle("-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;");
 
-        // --- ON RÉCUPÈRE LES INFOS DU PATIENT ---
         com.hopital.models.Patient patient = DatabaseHandler.getPatientById(idPatientConnecte);
 
         // ========================================
@@ -4343,7 +4106,6 @@ public class MainApp extends Application {
         String styleLabel = "-fx-font-size: 15px; -fx-text-fill: #7f8c8d; -fx-font-weight: bold;";
         String styleValeur = "-fx-font-size: 16px; -fx-text-fill: #2c3e50; -fx-font-weight: bold;";
 
-        // Création des labels pour les infos (On vérifie si c'est pas null)
         String nomComplet = (patient != null) ? patient.getPrenom() + " " + patient.getNom() : "Inconnu";
         String dateNaiss = (patient != null && patient.getDateNaissance() != null) ? patient.getDateNaissance().toString() : "Non renseignée";
         String sexe = (patient != null && patient.getSexe() != null) ? patient.getSexe() : "Non renseigné";
@@ -4373,8 +4135,6 @@ public class MainApp extends Application {
 
         String[] constantes = DatabaseHandler.getDernieresConstantesPatient(idPatientConnecte);
         String styleValeurConst = "-fx-font-size: 16px; -fx-text-fill: #2c3e50; -fx-font-weight: bold; -fx-background-color: #f0f3f5; -fx-padding: 5 10; -fx-background-radius: 5;";
-
-        // On vérifie que la valeur existe ET qu'elle n'est pas vide pour éviter d'afficher juste "kg"
         String poids = (constantes != null && constantes[0] != null && !constantes[0].trim().isEmpty()) ? constantes[0] + " kg" : "Non renseigné";
         String temp = (constantes != null && constantes[1] != null && !constantes[1].trim().isEmpty()) ? constantes[1] + " °C" : "Non renseigné";
         String tension = (constantes != null && constantes[2] != null && !constantes[2].trim().isEmpty()) ? constantes[2] : "Non renseigné";
